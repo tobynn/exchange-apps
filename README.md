@@ -18,16 +18,16 @@
 이 저장소의 맨 위 폴더가 그대로 사이트예요. GitHub Pages가 `main` 브랜치를 바로 배포해요.
 
 ```
-exchange-apps/
-├─ index.html          ← 두 서비스 첫 화면
-├─ config.js           ← Supabase 주소와 키를 적는 곳 (4단계)
-├─ core.js             ← 공통: 로그인, 프로필, 사진 업로드, 신고
-├─ vendor/supabase.js  ← Supabase 브라우저 라이브러리 (v2.119)
-├─ baton/index.html    ← 바통
-├─ gachiga/index.html  ← 같이가
-├─ share/index.html    ← 가족 공유용 일정 페이지 (로그인 없이 보기)
-├─ supabase/schema.sql ← DB 구조·권한 규칙·서버 함수 (Supabase에 한 번 붙여 넣기)
-└─ README.md           ← 지금 읽는 파일
+exchange-apps/        ← 폴더 없이 파일 9개가 전부예요
+├─ index.html         ← 두 서비스 첫 화면
+├─ baton.html         ← 바통
+├─ gachiga.html       ← 같이가
+├─ share.html         ← 가족 공유용 일정 페이지 (로그인 없이 보기)
+├─ config.js          ← Supabase 주소와 키를 적는 곳 (4단계)
+├─ core.js            ← 공통: 로그인, 프로필, 사진 업로드, 신고
+├─ supabase.js        ← Supabase 브라우저 라이브러리 (v2.119)
+├─ schema.sql         ← DB 구조·권한 규칙·서버 함수 (Supabase에 한 번 붙여 넣기)
+└─ README.md          ← 지금 읽는 파일
 ```
 
 빌드 과정이 없어요. 파일을 고쳐서 `main`에 올리면 1~2분 뒤 사이트에 반영돼요.
@@ -48,7 +48,7 @@ exchange-apps/
 ### 2단계. DB 만들기 (SQL 한 번 실행)
 
 1. 왼쪽 메뉴에서 **SQL Editor** → **New query**를 눌러요.
-2. `supabase/schema.sql` 파일 내용을 **전부** 복사해서 붙여 넣고 **Run**을 눌러요.
+2. `schema.sql` 파일 내용을 **전부** 복사해서 붙여 넣고 **Run**을 눌러요.
 3. 아래에 `Success. No rows returned`가 나오면 끝이에요.
 
 이 SQL은 여러 번 실행해도 안전해요. 나중에 스키마를 고쳐도 다시 실행하면 돼요.
@@ -137,7 +137,7 @@ window.APP_CONFIG = {
 
 ### 6단계. 확인하기
 
-1. 내 주소의 `/baton/`을 열고 오른쪽 위 **로그인** → 내 이메일 → 받은 코드 입력 → 프로필 만들기.
+1. 내 주소의 `baton.html`을 열고 오른쪽 위 **로그인** → 내 이메일 → 받은 코드 입력 → 프로필 만들기.
 2. 양도글을 하나 올려요 (사진 포함).
 3. 시크릿 창에서 다른 이메일로 로그인해 그 글에 **예약 요청** → 첫 창의 **내 거래 > 받은 요청**에 뜨는지 봐요.
 4. 확인되면 테스트 글은 **내 거래 > 내 글 > 글 내리기**로 정리해요.
