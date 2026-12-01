@@ -40,7 +40,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .arrive input{width:150px;height:40px;border:0;border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:12px;padding:4px;margin:14px 0 0}
 .seg button{height:38px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--brand);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .search{position:relative;margin:12px 0 0}
 .search input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px 0 40px;font-size:16px}
 .search svg{position:absolute;left:13px;top:13px;width:20px;height:20px;color:var(--ink3)}
@@ -118,7 +118,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .tabs nav{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 .tab{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--ink3);font-weight:500;position:relative}
 .tab svg{width:22px;height:22px}
-.tab[aria-current=page]{color:var(--ink)}
+.tab[aria-current=page]{color:var(--brand)}
 .tab .n{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
 h2{font-size:26px;line-height:1.15;letter-spacing:-.025em;margin:22px 0 4px}
 .lead{color:var(--ink2);margin:0 0 16px;font-size:14px}
@@ -543,7 +543,7 @@ function renderPosts(){
     return `<article class="post" role="button" tabindex="0" data-id="${esc(p.id)}"><div class="phead"><span class="ptitle">${esc(p.seller)}의 ${live(p).length}가지${verTag(p.ver)}</span>${priceTag(p)}</div>
       <div class="meta">${[esc(p.dorm),cats].filter(Boolean).join(" · ")}</div>${sp>0?`<div class="meta save">새 거 사면 ${eur(newSum(p))} · ${sp}% 아껴요</div>`:""}<div class="thumbs">${thumbs(p,hi)}</div>
       <div class="hand">${lineHTML(p,mt)}</div><div class="badges">${mine?`<span class="badge b-me">내 글</span>`:`<span class="badge b-${mt.k}">${esc(mt.badge)}</span>`}${wc?`<span class="badge b-want">찾는 사람 ${wc}명</span>`:""}</div><span class="why">${esc(mt.why)}</span></article>`}).join("")
-    :`<div class="empty"><b>${total?"조건에 맞는 글이 없어요":"아직 양도글이 없어요"}</b>${total?"필터를 줄이거나 도착일을 바꿔 보세요":"아직 올라온 글이 없어요. 구해요 글 먼저 올려 두면 판매자가 연락 줘요."}</div>`;
+    :`<div class="empty"><b>${total?"조건에 맞는 글이 없어요":"아직 양도글이 없어요"}</b>${total?"필터를 줄이거나 도착일을 바꿔 보세요":"구해요 글 먼저 올려 두면 판매자가 연락 줘요."}</div>`;
 }
 function weekKey(s){const d=pd(s);return [d.getFullYear(),d.getMonth(),Math.min(4,Math.ceil(d.getDate()/7))]}
 function histHTML(ws,pivot){
