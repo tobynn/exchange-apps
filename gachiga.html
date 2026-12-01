@@ -515,7 +515,7 @@ function renderFind(){
   L.sort(S[state.sort]);
   const w=Q.where.trim();
   $("summary").innerHTML=`${w?esc(w)+" · ":""}${valid(Q)?"일정이 겹치는 ":""}동행 <b>${L.length}개</b>`;
-  $("list").innerHTML=L.length?L.map(t=>cardHTML(t)).join(""):`<div class="empty"><b>${all().length?"조건에 맞는 동행이 없어요":"아직 동행글이 없어요"}</b>${all().length?"날짜를 넓히거나 필터를 줄여 보세요. 아니면 직접 모집 글을 올려도 돼요.":"아직 글이 없어요. 단톡방에 올렸던 글 붙여넣으면 금방 써져요."}<br><button id="goWrite">모집글 쓰기</button></div>`;
+  $("list").innerHTML=L.length?L.map(t=>cardHTML(t)).join(""):`<div class="empty"><b>${all().length?"조건에 맞는 동행이 없어요":"아직 동행글이 없어요"}</b>${all().length?"날짜를 넓히거나 필터를 줄여 보세요. 아니면 직접 모집 글을 올려도 돼요.":"단톡방에 올렸던 글 붙여넣으면 금방 써져요."}<br><button id="goWrite">모집글 쓰기</button></div>`;
   updBadges();
 }
 
