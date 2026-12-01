@@ -9,9 +9,7 @@
 <title>같이가 · 교환학생 여행 동행</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5eff'/%3E%3Ccircle cx='12' cy='16' r='4.5' fill='white'/%3E%3Ccircle cx='21' cy='16' r='4.5' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE everyday utility: calm, exact, nothing to decode
    IDEA a shared trip calendar: every post sits on the same date line as my own trip, city by city
@@ -19,12 +17,12 @@
    COLOUR white ground, near-black ink, warm greys, one sky blue only for overlap, matches and the join action
    TYPE Inter for figures + Noto Sans KR, four sizes
    LAYOUT one 480px column; four tabs (find, recruit, settle, saved); detail, filters, profile and alerts open as sheets */
-:root{color-scheme:light;--bg:#ffffff;--ink:#14201b;--ink2:#4d5a54;--ink3:#86928c;--line:#e5ebe8;--soft:#eef4f1;--soft2:#dde8e2;--acc:#0b7a55;--accSoft:#dff1e8;--warn:#c2410c;--brand:#0b7a55;--onbrand:#ffffff;--rail:#0b7a55}
+:root{color-scheme:light;--bg:#ffffff;--ink:#191f28;--ink2:#4e5968;--ink3:#8b95a1;--line:#eef0f3;--soft:#f2f4f6;--soft2:#e5e8eb;--acc:#3182f6;--accSoft:#e8f3ff;--warn:#f04452;--brand:#3182f6;--onbrand:#ffffff;--brandSoft:#e8f3ff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.005em;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
@@ -276,23 +274,18 @@ details.rates summary{cursor:pointer;color:var(--ink2);padding:8px 0}
 .btn.danger{background:#d93a2b;color:#fff}
 .mrow .sbtn{white-space:nowrap}
 
-/* look: 유럽 기차표 */
-.top{background:var(--rail);color:#fff;margin:0 -20px;padding:14px 20px 20px;border-radius:0 0 22px 22px}
-.top .brand{font-family:"Do Hyeon",sans-serif;font-size:20px;color:#fff;letter-spacing:0}
-.top .ib{color:#fff}
-.top .acct{background:rgba(255,255,255,.16);color:#fff}
-.top h1{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:32px;letter-spacing:-.01em;color:#fff}
-.top .box{background:#fff;color:var(--ink)}
-.top .when input{background:var(--soft)}
-.card{position:relative;margin:14px 0;padding:16px 18px 14px!important;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--soft2);-webkit-mask:radial-gradient(circle 9px at 0 58px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 58px,#0000 98%,#000) right/51% 100% no-repeat}
-.card .chead{padding-bottom:12px;margin-bottom:12px;border-bottom:2px dashed var(--soft2)}
-.route{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:22px;letter-spacing:0;line-height:1.25;color:var(--rail)}
-.card:hover .route{text-decoration:none}
-.fact.strong{background:var(--rail)}
-.tab[aria-current=page]{color:var(--rail)}
-.tab[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--rail)}
-.empty b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:21px}
-
+/* clean */
+.brand{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.acct{background:var(--soft);color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--brandSoft);color:var(--brand);font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tab[aria-current=page]{color:var(--ink)}
+.btn{background:var(--brand);color:#fff;border-radius:12px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.toggle input:checked,.tg input:checked{background:var(--brand)}
+.bub.me{background:var(--brand);color:#fff}
+.empty b{font-size:17px}
+.route{font-size:17px;font-weight:700}
 </style>
 </head>
 <body>
@@ -313,55 +306,55 @@ details.rates summary{cursor:pointer;color:var(--ink2);padding:8px 0}
     <div id="setup"></div>
     <div class="ctl">
       <button class="chip" id="filterBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>필터<span class="n" id="fCount" hidden></span></button>
-      <button class="chip" id="okOnly" aria-pressed="true">내가 참여할 수 있는 글</button>
+      <button class="chip" id="okOnly" aria-pressed="true">참여 가능한 글</button>
       <button class="chip" id="partOnly" aria-pressed="false">부분 동행 가능</button>
-      <button class="chip" id="shareOnly" aria-pressed="false">숙소 같이 써요</button>
+      <button class="chip" id="shareOnly" aria-pressed="false">숙소 공유</button>
     </div>
     <div class="bar"><div class="summary" id="summary"></div>
       <select class="sort" id="sort" aria-label="정렬"><option value="fit">잘 맞는 순</option><option value="soon">출발 빠른 순</option><option value="new">최신 순</option></select></div>
     <div id="list"></div>
-    <p class="foot"><a href="baton.html">교환학생 물건 양도는 바통에서</a></p>
+    <p class="foot"><a href="baton.html">물건 사고팔기는 바통</a></p>
   </section>
 
   <section id="v-write" hidden>
     <h2 id="wTitle">동행 모집하기</h2>
-    <p class="lead">칸에 맞춰 쓰면 검색에 잘 걸려요.</p>
-    <div class="paste" id="pasteBox"><b>단톡방에 올린 글 있어요?</b><p>붙여넣으면 날짜, 도시, 인원, 성별, 숙소를 알아서 채워요.</p>
-      <textarea class="in" id="pasteIn" aria-label="톡방 글 붙여넣기" placeholder="예: 1/1-1/11 프라하 빈 여자 2명 구해요! 호스텔 같이 써요, 맛집 위주로 알뜰하게 다녀요"></textarea>
+    
+    <div class="paste" id="pasteBox"><b>작성해 둔 글이 있나요?</b><p>붙여넣으면 날짜와 도시 등을 자동으로 채워요.</p>
+      <textarea class="in" id="pasteIn" aria-label="글 붙여넣기" placeholder="예: 1/1-1/11 프라하 빈 여자 2명 구해요! 호스텔 같이 써요, 맛집 위주로 알뜰하게 다녀요"></textarea>
       <button class="btn" type="button" id="parseBtn">자동으로 채우기</button><div class="parsed" id="parsed"></div></div>
     <form id="wform" novalidate>
       <div class="field"><span class="flabel">경로 <span class="hint">도시마다 도착일</span></span>
         <div id="stops"></div><button type="button" class="add" id="addStop">+ 도시 추가</button><div class="err" id="eStops">도시를 하나 이상 적어 주세요</div></div>
       <div class="field"><span class="flabel">전체 일정</span><div class="row2"><input class="in" type="date" id="wFrom" aria-label="출발일"><input class="in" type="date" id="wTo" aria-label="돌아오는 날"></div><div class="err" id="eDates">돌아오는 날이 출발일보다 뒤여야 해요 (최대 120일)</div>
-        <label class="tg">중간만 같이 가도 OK<input type="checkbox" id="wPart" checked></label></div>
+        <label class="tg">일부 구간 동행 가능<input type="checkbox" id="wPart" checked></label></div>
       <div class="field"><span class="flabel">인원</span><div class="row2">
         <div class="step"><span>전체</span><div><button type="button" data-st="total" data-d="-1" aria-label="전체 인원 줄이기">−</button><b id="vTotal">3</b><button type="button" data-st="total" data-d="1" aria-label="전체 인원 늘리기">+</button></div></div>
         <div class="step"><span>현재</span><div><button type="button" data-st="now" data-d="-1" aria-label="현재 인원 줄이기">−</button><b id="vNow">1</b><button type="button" data-st="now" data-d="1" aria-label="현재 인원 늘리기">+</button></div></div></div></div>
       <div class="field"><span class="flabel">모집 성별</span><div class="seg" id="wGender"></div></div>
       <div class="field"><span class="flabel">여행 스타일 <span class="hint">최대 3개</span></span><div class="pick" id="wStyle"></div></div>
       <div class="field"><span class="flabel">숙소</span><div class="pick" id="wStay"></div>
-        <label class="tg">숙소 같이 잡아요 (방값 나눠 내요)<input type="checkbox" id="wShare" checked></label>
+        <label class="tg">숙소 함께 예약<input type="checkbox" id="wShare" checked></label>
         <div id="costBox"><input class="in" type="number" min="0" id="wStayCost" placeholder="숙소 총액 € (전체 일정, 전체 인원)" style="margin-top:10px" aria-label="숙소 총액 유로"><div class="calc" id="costCalc"></div></div></div>
       <div class="field"><span class="flabel">하루 예산 <span class="hint">숙소 제외, €</span></span><div class="row2"><input class="in" type="number" min="0" id="wBmin" aria-label="최소 예산"><input class="in" type="number" min="0" id="wBmax" aria-label="최대 예산"></div></div>
-      <div class="field"><label class="flabel" for="wIntro">하고 싶은 말</label><textarea class="in" id="wIntro" maxlength="500" placeholder="꼭 가고 싶은 데, 원하는 동행 스타일 등"></textarea></div>
+      <div class="field"><label class="flabel" for="wIntro">하고 싶은 말</label><textarea class="in" id="wIntro" maxlength="500" placeholder="가고 싶은 곳, 원하는 동행 스타일 등"></textarea></div>
       <div class="field"><label class="flabel" for="wChat">카카오톡 오픈채팅 링크</label><input class="in" id="wChat" inputmode="url" placeholder="https://open.kakao.com/o/..."><div class="err" id="eChat">https://open.kakao.com/ 으로 시작하는 링크를 넣어 주세요</div></div>
-      <p class="lead" style="font-size:13px">닉네임, 학교, 나이, 성별, 여행 MBTI는 내 정보에서 가져와요.</p>
+      <p class="lead" style="font-size:13px">닉네임, 학교, 나이, 성별은 내 정보에서 가져와요.</p>
       <div class="err" id="eSubmit" role="alert"></div>
-      <button class="btn" type="submit" id="wSubmit">올리고 단톡방용 글 받기</button>
+      <button class="btn" type="submit" id="wSubmit">모집글 올리기</button>
       <button class="btn ghost" type="button" id="wCancel" hidden style="margin-top:8px">수정 취소</button>
     </form>
   </section>
 
   <section id="v-settle" hidden>
     <div class="toprow" style="padding-top:14px"><h2 style="margin:8px 0 4px">여행 정산</h2><button class="acct" id="sRefresh">새로고침</button></div>
-    <p class="lead">유로든 코루나든 쓴 거 적으면 원화로 나눠서 누가 누구한테 얼마 보내면 되는지 계산해 줘요. 초대 코드 보내면 같이 적을 수 있어요.</p>
+    <p class="lead">여행 중 쓴 돈을 기록하면 각자 보낼 금액을 계산해요.</p>
     <div class="gsel" id="gsel"></div>
     <div id="settleBody"></div>
   </section>
 
   <section id="v-saved" hidden>
     <h2>저장</h2>
-    <p class="lead">찜한 글, 내 글, 다녀온 여행</p>
+    
     <div class="seg s3" style="margin-bottom:6px"><button data-sg="saved" aria-pressed="true">저장한 글</button><button data-sg="mine" aria-pressed="false">내 모집글<i class="dotn" id="dMine" hidden></i></button><button data-sg="been" aria-pressed="false">다녀온 여행</button></div>
     <div id="savedList"></div>
   </section>
@@ -491,7 +484,7 @@ function stripHTML(t,Q){
 }
 function facts(t){
   const left=t.total-t.now,ss=sameStyle(t),c=compat(t),pn=perNight(t);
-  return `<span class="fact ${eligible(t)?"strong":"off"}">${GEN[t.g]} ${left>0?`${left}명`:"마감"}</span>${t.partial?`<span class="fact">부분 동행 가능</span>`:""}<span class="fact">${esc(t.stay)}${t.share?" 같이":""}${pn?` · 1인 1박 €${Math.round(pn)}`:""}</span>${t.b[1]?`<span class="fact">하루 €${t.b[0]}–${t.b[1]}</span>`:""}${t.style.map(s=>`<span class="fact${ss.includes(s)?" acc":""}">${esc(s)}</span>`).join("")}${c?`<span class="fact${c.same>=3?" acc":""}">5개 중 ${c.same}개 겹쳐요</span>${c.clash?`<span class="fact warn">다른 거 ${c.clash}개</span>`:""}`:""}`;
+  return `<span class="fact ${eligible(t)?"strong":"off"}">${GEN[t.g]} ${left>0?`${left}명`:"마감"}</span>${t.partial?`<span class="fact">부분 동행 가능</span>`:""}<span class="fact">${esc(t.stay)}${t.share?" 같이":""}${pn?` · 1인 1박 €${Math.round(pn)}`:""}</span>${t.b[1]?`<span class="fact">하루 €${t.b[0]}–${t.b[1]}</span>`:""}${t.style.map(s=>`<span class="fact${ss.includes(s)?" acc":""}">${esc(s)}</span>`).join("")}${c?`<span class="fact${c.same>=3?" acc":""}">성향 ${c.same}/5 일치</span>${c.clash?`<span class="fact warn">차이 ${c.clash}개</span>`:""}`:""}`;
 }
 const revs=t=>D.reviews[t.ownerId]||[];
 const verTag=t=>t.ver?`<span class="ver">학교 인증</span>`:"";
@@ -521,7 +514,7 @@ function updBadges(){
 /* ---------- 찾기 ---------- */
 function renderFind(){
   const Q=state.q;$("where").value=Q.where;$("dFrom").value=Q.from;$("dTo").value=Q.to;
-  $("norm").innerHTML=(valid(Q)?`<b>${range(Q.from,Q.to)}</b><button id="clearD">날짜 지우기</button>`:Q.from||Q.to?"날짜 둘 다 고르면 겹치는 날 알려 줘요":`날짜 없이 모든 일정을 보고 있어요`)+`<button class="keep" id="keepQ">이 조건 알림 받기</button>`;
+  $("norm").innerHTML=(valid(Q)?`<b>${range(Q.from,Q.to)}</b><button id="clearD">날짜 지우기</button>`:Q.from||Q.to?"날짜를 선택하면 겹치는 일정을 보여 드려요":`날짜 없이 모든 일정을 보고 있어요`)+`<button class="keep" id="keepQ">이 조건 알림 받기</button>`;
   const nF=Q.fStyle.length+Q.fStay.length+(Q.fGender!=="any"?1:0);
   $("fCount").hidden=!nF;$("fCount").textContent=nF;$("filterBtn").setAttribute("aria-pressed",nF>0);
   $("okOnly").setAttribute("aria-pressed",state.ok);$("partOnly").setAttribute("aria-pressed",state.part);$("shareOnly").setAttribute("aria-pressed",state.share);
@@ -533,7 +526,7 @@ function renderFind(){
   L.sort(S[state.sort]);
   const w=Q.where.trim();
   $("summary").innerHTML=`${w?esc(w)+" · ":""}${valid(Q)?"일정이 겹치는 ":""}동행 <b>${L.length}개</b>`;
-  $("list").innerHTML=L.length?L.map(t=>cardHTML(t)).join(""):`<div class="empty"><b>${all().length?"조건에 맞는 동행이 없어요":"아직 동행글이 없어요"}</b>${all().length?"날짜를 넓히거나 필터를 줄여 보세요. 아니면 직접 모집 글을 올려도 돼요.":"단톡방에 올렸던 글 붙여넣으면 금방 써져요."}<br><button id="goWrite">모집글 쓰기</button></div>`;
+  $("list").innerHTML=L.length?L.map(t=>cardHTML(t)).join(""):`<div class="empty"><b>${all().length?"조건에 맞는 동행이 없어요":"아직 동행글이 없어요"}</b>${all().length?"날짜나 필터를 바꿔 보세요.":"첫 모집글을 올려 보세요."}<br><button id="goWrite">모집글 쓰기</button></div>`;
   updBadges();
 }
 
@@ -560,16 +553,16 @@ function shareText(t){
 }
 const familyLink=t=>`${location.origin}${location.pathname.replace(/gachiga(\.html)?$/,"")}share.html?trip=${t.id}`;
 function familyText(t){
-  return `[같이가 일정 공유]\n이 일정으로 교환학생 동행과 여행해요.\n\n${segs(t).map(x=>`· ${sd(x.s)}–${sd(x.e)} ${x.c}${COUNTRY[x.c]?` (${COUNTRY[x.c]})`:""}`).join("\n")}\n\n글쓴이: ${t.who}\n숙소: ${t.stay}${t.share?" (동행과 같이)":""}\n일정 페이지: ${familyLink(t)}\n\n일정이 바뀌면 다시 알려 줄게요.`;
+  return `[같이가 일정 공유]\n이 일정으로 교환학생 동행과 여행해요.\n\n${segs(t).map(x=>`· ${sd(x.s)}–${sd(x.e)} ${x.c}${COUNTRY[x.c]?` (${COUNTRY[x.c]})`:""}`).join("\n")}\n\n작성자: ${t.who}\n숙소: ${t.stay}${t.share?" (동행과 같이)":""}\n일정 페이지: ${familyLink(t)}\n\n일정이 바뀌면 다시 알려 줄게요.`;
 }
 
 /* ---------- 자세히 ---------- */
 function compatHTML(t){
   const c=compat(t);
-  if(!c)return `<p class="lead" style="margin:0">${me()?"내 정보에서 여행 MBTI 5문항 하면 이 사람이랑 얼마나 맞는지 나와요.":"로그인하고 여행 MBTI 하면 이 사람이랑 얼마나 맞는지 나와요."}</p><div class="acts"><button class="sbtn" data-card="1">${me()?"여행 MBTI 하기":"로그인"}</button></div>`;
+  if(!c)return `<p class="lead" style="margin:0">${me()?"여행 성향을 입력하면 이 동행과 얼마나 맞는지 볼 수 있어요.":"로그인 후 여행 성향을 입력하면 이 동행과 얼마나 맞는지 볼 수 있어요."}</p><div class="acts"><button class="sbtn" data-card="1">${me()?"여행 성향 입력하기":"로그인"}</button></div>`;
   const mc=myCard();
   return `<div class="cmp">${CARDQ.map(([q,opts],i)=>{const mine=mc[i],th=t.card[i],dd=c.d[i];return `<div class="cq"><span>${q}</span><span class="scale">${[0,1,2].map(k=>`<i class="${k===mine&&k===th?"both":k===th?"them":k===mine?"me":""}"></i>`).join("")}</span><span class="cv ${dd===0?"ok":dd===1?"mid":"no"}">${dd===0?"같아요":dd===1?"비슷해요":"좀 달라요"}</span></div><div class="ends"><span></span><span>${opts.map(x=>`<span>${x}</span>`).join("")}</span><span></span></div>`}).join("")}</div>
-  <p class="lead" style="margin:10px 0 0;font-size:13px">진한 점이 글쓴이, 빈 점이 나예요.</p>`;
+  <p class="lead" style="margin:10px 0 0;font-size:13px">진한 점은 작성자, 빈 점은 나의 일정이에요.</p>`;
 }
 function reviewsHTML(t){
   const r=revs(t);if(!r.length)return `<p class="lead" style="margin:0">아직 후기가 없어요. 같이 다녀온 사람만 쓸 수 있어요.</p>`;
@@ -577,26 +570,26 @@ function reviewsHTML(t){
   return `<div class="facts" style="margin:0 0 6px">${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([g,n])=>`<span class="fact">${esc(g)} ${n}</span>`).join("")}</div>${r.filter(x=>x.body).slice(0,5).map(x=>`<div class="rv">${esc(x.body)}</div>`).join("")}`;
 }
 function joinHTML(t){
-  if(t.ownerId===me())return `<div class="join"><b>내 모집글이에요</b>저장 > 참여 확인, 인원, 마감은 여기서 해요.</div>`;
+  if(t.ownerId===me())return `<div class="join"><b>내 모집글이에요</b>참여 확인과 마감은 저장 탭의 내 모집글에서 할 수 있어요.</div>`;
   const m=D.memberships.find(x=>x.trip.id===t.id);
-  if(!m)return `<div class="join"><b>오픈채팅에서 같이 가기로 했어요?</b>같이 간다고 누르면 글쓴이가 확인해요. 확인되면 다녀와서 후기 쓰고 정산도 같이 할 수 있어요.<div class="acts"><button class="sbtn dark" data-joinreq="${esc(t.id)}">같이 가기로 했어요</button></div></div>`;
-  return m.status==="approved"?`<div class="join"><b>참여 확인됨</b>여행이 시작되면 저장 > 다녀온 여행에서 후기 쓸 수 있어요.<div class="acts"><button class="sbtn" data-settle="${esc(t.id)}">이 여행 정산 만들기</button><button class="sbtn" data-leave="${esc(t.id)}">같이 간 기록 지우기</button></div></div>`
-    :`<div class="join"><b>참여 확인 기다리는 중</b>글쓴이가 확인하면 바뀌어요.<div class="acts"><button class="sbtn" data-leave="${esc(t.id)}">요청 취소</button></div></div>`;
+  if(!m)return `<div class="join"><b>동행이 확정됐나요?</b>작성자가 확인하면 후기와 정산을 함께 쓸 수 있어요.<div class="acts"><button class="sbtn dark" data-joinreq="${esc(t.id)}">동행 확정 요청</button></div></div>`;
+  return m.status==="approved"?`<div class="join"><b>참여 확인됨</b>여행이 시작되면 저장 > 다녀온 여행에서 후기를 쓸 수 있어요.<div class="acts"><button class="sbtn" data-settle="${esc(t.id)}">이 여행 정산 만들기</button><button class="sbtn" data-leave="${esc(t.id)}">동행 기록 삭제</button></div></div>`
+    :`<div class="join"><b>참여 확인 기다리는 중</b>작성자가 확인하면 확정돼요.<div class="acts"><button class="sbtn" data-leave="${esc(t.id)}">요청 취소</button></div></div>`;
 }
 function openTrip(id){
   const t=byId(id);if(!t)return toast("동행글을 찾을 수 없어요");
   const stops=segs(t).map(x=>{const n=days(x.s,x.e),oo=valid(state.q)?ov(state.q.from,state.q.to,x.s,x.e):{n:0};return `<div class="st"><span class="d">${sl(x.s)}</span><span class="c">${esc(x.c)}<small>${COUNTRY[x.c]?COUNTRY[x.c]+" · ":""}${n>0?n+"박":"당일"}</small></span><span class="o">${oo.n?`${oo.n}일 겹침`:""}</span></div>`}).join("");
   const pn=perNight(t);
   const body=`<div class="dates">${range(t.from,t.to)}</div>${valid(state.q)?`<div class="big">${stripHTML(t,state.q)}</div>`:""}
-    <div class="sec">경로 ${t.partial?`<span class="hint">중간만 합류해도 돼요</span>`:`<span class="hint">전체 일정 동행 위주</span>`}</div><div>${stops}</div>
+    <div class="sec">경로 ${t.partial?`<span class="hint">일부 구간 동행 가능</span>`:`<span class="hint">전체 일정 동행 위주</span>`}</div><div>${stops}</div>
     <div class="sec">조건</div><div class="grid"><div><small>모집</small><b>${GEN[t.g]} ${Math.max(0,t.total-t.now)}명</b></div><div><small>현재 인원</small><b>${t.now} / ${t.total}명</b></div><div><small>숙소</small><b>${esc(t.stay)}${t.share?" · 같이":""}</b></div><div><small>${pn?"숙소 1인 1박":"하루 예산"}</small><b>${pn?`약 €${Math.round(pn)}`:t.b[1]?`€${t.b[0]}–${t.b[1]}`:"대화로 정해요"}</b></div></div>
     ${t.style.length?`<div class="sec">스타일</div><div class="facts" style="margin:0">${t.style.map(s=>`<span class="fact${sameStyle(t).includes(s)?" acc":""}">${esc(s)}</span>`).join("")}</div>`:""}
-    <div class="sec">여행 MBTI</div>${compatHTML(t)}
+    <div class="sec">여행 성향</div>${compatHTML(t)}
     <div class="sec">${esc(t.who)}${verTag(t)}</div>${t.intro?`<div class="intro">${esc(t.intro)}</div>`:""}
     <div class="sec">후기</div>${reviewsHTML(t)}
     ${eligible(t)?"":`<p class="lead" style="margin:16px 0 0">${GEN[t.g]} 모집하는 글이라 참여하기 어려워요.</p>`}
     ${me()?joinHTML(t):""}
-    <div class="acts" style="margin-top:14px"><button class="sbtn" data-family="${esc(t.id)}">부모님께 일정 보내기</button><button class="sbtn" data-copy="${esc(t.id)}">링크·모집글 복사</button></div>
+    <div class="acts" style="margin-top:14px"><button class="sbtn" data-family="${esc(t.id)}">가족에게 일정 공유</button><button class="sbtn" data-copy="${esc(t.id)}">링크·모집글 복사</button></div>
     ${t.ownerId!==me()?`<div class="acts"><button class="sbtn" data-report="${esc(t.id)}">신고</button></div>`:""}
     <div class="url">${esc(t.chat)}</div>`;
   openSheet(route(t),body,`<a class="btn acc" href="${esc(t.chat)}" target="_blank" rel="noopener">오픈채팅 참여</a>`);
@@ -615,7 +608,7 @@ function openBell(){
     :`<div class="empty"><b>저장한 검색이 없어요</b>찾기에서 조건을 정하고 '이 조건 알림 받기'를 눌러 두세요</div>`;
   openSheet("저장한 검색",`<p class="lead" style="margin:0 0 6px">조건에 맞는 새 동행글이 올라오면 종 아이콘에 숫자로 표시돼요.</p>${body}`,"",true);
 }
-function cardExtra(p){const c=p.card||[1,1,1,1,1];return `<div class="sec">여행 MBTI <span class="hint">5문항 · 동행글에서 나랑 얼마나 맞는지 나와요</span></div>${CARDQ.map(([q,o],i)=>`<div class="qrow"><span>${q}</span><div class="seg s3">${o.map((x,k)=>`<button type="button" data-mc="${i}" data-mv="${k}" aria-pressed="${c[i]===k}">${x}</button>`).join("")}</div></div>`).join("")}`}
+function cardExtra(p){const c=p.card||[1,1,1,1,1];return `<div class="sec">여행 성향 <span class="hint">5문항 · 동행과 얼마나 맞는지 비교해요</span></div>${CARDQ.map(([q,o],i)=>`<div class="qrow"><span>${q}</span><div class="seg s3">${o.map((x,k)=>`<button type="button" data-mc="${i}" data-mv="${k}" aria-pressed="${c[i]===k}">${x}</button>`).join("")}</div></div>`).join("")}`}
 function readCard(){return {card:CARDQ.map((_,i)=>{const b=document.querySelector(`[data-mc="${i}"][aria-pressed=true]`);return b?Number(b.dataset.mv):1})}}
 
 /* ---------- 저장 탭 ---------- */
@@ -633,12 +626,12 @@ function renderSaved(){
     return;
   }
   if(!Core.configured){L.innerHTML=`<div class="empty"><b>서버가 아직 연결되지 않았어요</b></div>`;return}
-  if(!me()){L.innerHTML=`<div class="empty"><b>로그인하면 보여요</b>비번 없이 이메일 코드로 로그인<br><button id="loginBtn">로그인</button></div>`;return}
+  if(!me()){L.innerHTML=`<div class="empty"><b>로그인하면 보여요</b>이메일로 로그인<br><button id="loginBtn">로그인</button></div>`;return}
   if(state.seg==="mine"){
     L.innerHTML=D.mine.length?D.mine.map(t=>{const ms=D.members[t.id]||[],pend=ms.filter(m=>m.status==="pending"),ap=ms.filter(m=>m.status==="approved");
       return `<div class="mcard${t.status==="closed"?" closed":""}"><div class="chead"><div><div class="route">${esc(route(t))}${t.status==="closed"?`<span class="stat">마감</span>`:""}</div><div class="dates">${range(t.from,t.to)}</div></div></div>
       <div class="step" style="margin-top:12px"><span>현재 인원 ${t.total}명 중</span><div><button type="button" data-nowd="-1" data-t="${esc(t.id)}" aria-label="현재 인원 줄이기">−</button><b>${t.now}</b><button type="button" data-nowd="1" data-t="${esc(t.id)}" aria-label="현재 인원 늘리기">+</button></div></div>
-      ${pend.map(m=>`<div class="mrow"><span>${esc(m.user?m.user.nickname:"")}${m.user&&m.user.school_verified?`<span class="ver">학교 인증</span>`:""}<small>같이 가기로 했다고 해요</small></span><span class="acts"><button class="sbtn dark" data-approve="${esc(m.user_id)}" data-t="${esc(t.id)}">확인</button><button class="sbtn" data-reject="${esc(m.user_id)}" data-t="${esc(t.id)}">아니에요</button></span></div>`).join("")}
+      ${pend.map(m=>`<div class="mrow"><span>${esc(m.user?m.user.nickname:"")}${m.user&&m.user.school_verified?`<span class="ver">학교 인증</span>`:""}<small>동행 확정 요청</small></span><span class="acts"><button class="sbtn dark" data-approve="${esc(m.user_id)}" data-t="${esc(t.id)}">확인</button><button class="sbtn" data-reject="${esc(m.user_id)}" data-t="${esc(t.id)}">아니에요</button></span></div>`).join("")}
       ${ap.map(m=>`<div class="mrow"><span>${esc(m.user?m.user.nickname:"")}<small>참여 확인됨</small></span><span class="acts"><button class="sbtn" data-reject="${esc(m.user_id)}" data-t="${esc(t.id)}">빼기</button></span></div>`).join("")}
       <div class="acts"><button class="sbtn" data-open="${esc(t.id)}">미리보기</button><button class="sbtn" data-edit="${esc(t.id)}">수정</button>${t.status==="open"?`<button class="sbtn" data-close="${esc(t.id)}">마감</button>`:`<button class="sbtn" data-reopen="${esc(t.id)}">다시 열기</button>`}</div>
       <div class="acts"><button class="sbtn" data-copy="${esc(t.id)}">복사하기</button><button class="sbtn" data-del="${esc(t.id)}">삭제</button></div></div>`}).join("")
@@ -648,9 +641,9 @@ function renderSaved(){
   const been=[...D.mine.filter(t=>t.from<=TODAY),...D.memberships.filter(x=>x.status==="approved"&&x.trip.from<=TODAY).map(x=>x.trip)];
   L.innerHTML=been.length?been.map(t=>{const others=participants(t).filter(p=>p.id!==me()),done=D.myReviews.filter(r=>r.trip_id===t.id).length;
     return `<div class="mcard">${cardHTML(t,true)}
-    <div class="why" style="font-size:13px;color:var(--ink3);margin-top:8px">같이 간 사람 ${others.map(o=>esc(o.name)).join(", ")||"없음"}${others.length?` · 후기 ${done}/${others.length}`:""}</div>
+    <div class="why" style="font-size:13px;color:var(--ink3);margin-top:8px">함께한 사람 ${others.map(o=>esc(o.name)).join(", ")||"없음"}${others.length?` · 후기 ${done}/${others.length}`:""}</div>
     <div class="acts">${others.length?`<button class="sbtn${done<others.length?" dark":""}" data-review="${esc(t.id)}">${done?"후기 고치기·더 쓰기":"후기 쓰기"}</button>`:""}<button class="sbtn" data-settle="${esc(t.id)}">정산</button></div></div>`}).join("")
-    :`<div class="empty"><b>다녀온 여행이 아직 없어요</b>동행글에서 '같이 가기로 했어요'를 누르고 글쓴이가 확인하면 여기 떠요. 출발일부터 후기 쓸 수 있어요.</div>`;
+    :`<div class="empty"><b>다녀온 여행이 아직 없어요</b>동행글에서 '동행 확정 요청'를 누르고 작성자가 확인하면 여기에 표시돼요.</div>`;
 }
 function openReview(tid,who){
   const t=byId(tid),others=participants(t).filter(p=>p.id!==me());if(!others.length)return;
@@ -658,8 +651,8 @@ function openReview(tid,who){
   openSheet("후기 쓰기",`<p class="lead" style="margin:0 0 10px">${esc(route(t))} · ${range(t.from,t.to)}</p>
     ${others.length>1?`<div class="revsel"><label class="flabel" for="rvWho">누구에 대한 후기인가요?</label><select class="in" id="rvWho">${others.map(o=>`<option value="${esc(o.id)}"${o.id===target?" selected":""}>${esc(o.name)}</option>`).join("")}</select></div>`:`<p class="lead" style="margin:0 0 10px"><b>${esc(others[0].name)}</b>님에 대한 후기예요</p>`}
     <div class="pick" id="rvTags">${RTAGS.map(g=>`<button class="chip" data-rt="${esc(g)}" aria-pressed="${ex.tags.includes(g)}">${esc(g)}</button>`).join("")}</div>
-    <textarea class="in" id="rvText" maxlength="300" style="margin-top:12px" placeholder="어땠는지 한 줄 남겨 주세요">${esc(ex.body)}</textarea>
-    <p class="lead" style="margin:8px 0 0;font-size:12px">후기는 이 사람 동행글에 공개돼요. 실제로 같이 간 사람만 쓸 수 있어요.</p>`,`<button class="btn" data-rsave="${esc(tid)}" data-rwho="${esc(target)}">후기 남기기</button>`,true);
+    <textarea class="in" id="rvText" maxlength="300" style="margin-top:12px" placeholder="후기를 남겨 주세요">${esc(ex.body)}</textarea>
+    <p class="lead" style="margin:8px 0 0;font-size:12px">후기는 상대의 동행글에 공개돼요.</p>`,`<button class="btn" data-rsave="${esc(tid)}" data-rwho="${esc(target)}">후기 남기기</button>`,true);
 }
 
 /* ---------- 정산 ---------- */
@@ -690,24 +683,24 @@ function transfers(bal){
 }
 function renderSettle(){
   if(!Core.configured){$("gsel").innerHTML="";$("settleBody").innerHTML=`<div class="empty"><b>서버가 아직 연결되지 않았어요</b></div>`;return}
-  if(!me()){$("gsel").innerHTML="";$("settleBody").innerHTML=`<div class="empty"><b>로그인하면 정산을 만들 수 있어요</b>초대 코드로 동행이랑 같이 적어요<br><button id="loginBtn2">로그인</button></div>`;return}
+  if(!me()){$("gsel").innerHTML="";$("settleBody").innerHTML=`<div class="empty"><b>로그인하면 정산을 만들 수 있어요</b>초대 코드로 동행과 함께 기록해요<br><button id="loginBtn2">로그인</button></div>`;return}
   $("gsel").innerHTML=D.groups.map(g=>`<button class="chip" data-gi="${esc(g.id)}" aria-pressed="${g.id===state.gi}">${esc(g.title)}</button>`).join("")+`<button class="chip" data-gnew="1">+ 새 정산</button>`;
   const joinBox=`<div class="sec">초대 코드가 있나요?</div><div class="joinrow"><input class="in" id="joinCode" maxlength="6" placeholder="예: A1B2C3" aria-label="초대 코드"><button class="sbtn dark" id="joinBtn">참여</button></div>`;
   const g=D.g;
-  if(!g){$("settleBody").innerHTML=`<div class="empty"><b>정산할 여행이 없어요</b>새로 만들거나, 동행한테 받은 초대 코드 넣으세요</div>${joinBox}`;return}
+  if(!g){$("settleBody").innerHTML=`<div class="empty"><b>정산할 여행이 없어요</b>새 정산을 만들거나 초대 코드를 입력해 주세요</div>${joinBox}`;return}
   const ids=g.members.map(m=>m.id),name=id=>(g.members.find(m=>m.id===id)||{name:"?"}).name;
   if(!exDraft.payer||!ids.includes(exDraft.payer)){const myn=Core.profile&&Core.profile.nickname,mine=g.members.find(m=>m.name===myn)||g.members.find(m=>m.name==="나");exDraft.payer=(mine||g.members[0]||{}).id||""}
   const among=(exDraft.among||ids).filter(x=>ids.includes(x)),R=g.rates,bal=balances(g),trs=transfers(bal),tot=g.items.reduce((a,x)=>a+Number(x.amount)*(R[x.currency]||0),0);
   $("settleBody").innerHTML=`<div class="codebox"><div><small>초대 코드 · 함께 적는 사람 ${g.people}명</small><b>${esc(g.invite_code)}</b></div><button class="sbtn" id="copyInvite">초대 링크 복사</button></div>
-    <div class="sec">같이 간 사람</div><div class="mem">${g.members.map(m=>`<span>${esc(m.name)}${g.members.length>1?`<button data-mdel="${esc(m.id)}" aria-label="${esc(m.name)} 빼기">×</button>`:""}</span>`).join("")}<input id="memIn" maxlength="12" placeholder="+ 이름 추가" aria-label="사람 추가"></div>
+    <div class="sec">함께한 사람</div><div class="mem">${g.members.map(m=>`<span>${esc(m.name)}${g.members.length>1?`<button data-mdel="${esc(m.id)}" aria-label="${esc(m.name)} 빼기">×</button>`:""}</span>`).join("")}<input id="memIn" maxlength="12" placeholder="+ 이름 추가" aria-label="사람 추가"></div>
     <div class="sec">쓴 돈 <span class="hint">총 ${won(tot)} · 1인 평균 ${won(tot/Math.max(1,g.members.length))}</span></div>
-    ${g.items.map(x=>`<div class="ex"><span><b>${esc(x.what)}</b><small>${esc(ga(name(x.payer)))} 냄 · ${x.among.length===g.members.length?"모두":esc(x.among.map(name).join("·"))} 나눠요</small></span><span class="amt">${SYM[x.currency]||""}${Number(x.amount).toLocaleString("ko-KR")}<small>${won(Number(x.amount)*(R[x.currency]||0))}</small></span><button class="x" data-exdel="${esc(x.id)}" aria-label="삭제"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join("")||`<p class="lead" style="margin:8px 0">${g.members.length?"아직 적은 돈이 없어요.":"같이 간 사람 이름부터 넣어 주세요."}</p>`}
+    ${g.items.map(x=>`<div class="ex"><span><b>${esc(x.what)}</b><small>${esc(ga(name(x.payer)))} 냄 · ${x.among.length===g.members.length?"모두":esc(x.among.map(name).join("·"))} 나눠요</small></span><span class="amt">${SYM[x.currency]||""}${Number(x.amount).toLocaleString("ko-KR")}<small>${won(Number(x.amount)*(R[x.currency]||0))}</small></span><button class="x" data-exdel="${esc(x.id)}" aria-label="삭제"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join("")||`<p class="lead" style="margin:8px 0">${g.members.length?"아직 적은 돈이 없어요.":"먼저 함께한 사람을 추가해 주세요."}</p>`}
     ${g.members.length?`<div class="addex"><input class="in" id="exWhat" maxlength="40" placeholder="내용 (예: 빈 호스텔 2박)" value="${esc(exDraft.what)}" aria-label="내용">
       <div class="r3"><input class="in" id="exAmt" type="number" min="0" step="0.01" placeholder="금액" value="${esc(exDraft.amt)}" aria-label="금액"><select class="in" id="exCur" aria-label="통화">${CUR.map(c=>`<option${c===exDraft.cur?" selected":""}>${c}</option>`).join("")}</select></div>
       <label class="lrow"><span>낸 사람</span><select class="in" id="exPayer">${g.members.map(m=>`<option value="${esc(m.id)}"${m.id===exDraft.payer?" selected":""}>${esc(m.name)}</option>`).join("")}</select></label>
       <div class="lrow"><span>나눌 사람</span><div class="pick" id="exAmong">${g.members.map(m=>`<button class="chip" data-am="${esc(m.id)}" aria-pressed="${among.includes(m.id)}">${esc(m.name)}</button>`).join("")}</div></div>
       <button class="btn" id="exAdd" style="height:46px">추가</button></div>`:""}
-    <div class="res"><div class="sec">이렇게 보내면 끝</div>
+    <div class="res"><div class="sec">보낼 금액</div>
       ${trs.length?trs.map(([a,b,v])=>`<div class="tr"><b>${esc(name(a))} → ${esc(name(b))}</b><span class="v">${won(v)}<small>약 €${(v/R.EUR).toFixed(1)}</small></span></div>`).join(""):`<p class="lead" style="margin:0">보낼 돈이 없어요.</p>`}
       <div class="sec">사람별</div>${Object.entries(bal).map(([m,v])=>`<div class="bal"><span>${esc(name(m))}</span><span class="v${v>.5?" pos":""}">${v>.5?`받을 돈 ${won(v)}`:v<-.5?`보낼 돈 ${won(-v)}`:"정산 끝"}</span></div>`).join("")}
       <button class="btn ghost" id="copySettle" style="margin-top:12px">정산 결과 복사</button></div>
@@ -748,13 +741,13 @@ function renderWrite(){
   $("wGender").innerHTML=Object.entries(GEN).map(([k,n])=>`<button type="button" data-wg="${k}" aria-pressed="${W.g===k}">${n}</button>`).join("");
   $("wStyle").innerHTML=STYLES.map(s=>`<button type="button" class="chip" data-ws="${esc(s)}" aria-pressed="${W.style.includes(s)}">${esc(s)}</button>`).join("");
   $("wStay").innerHTML=STAYS.map(s=>`<button type="button" class="chip" data-wy="${esc(s)}" aria-pressed="${W.stay===s}">${esc(s)}</button>`).join("");
-  $("wTitle").textContent=state.editId?"모집글 수정":"동행 모집하기";$("pasteBox").hidden=!!state.editId;$("wCancel").hidden=!state.editId;$("wSubmit").textContent=state.editId?"수정 저장":"올리고 단톡방용 글 받기";
+  $("wTitle").textContent=state.editId?"모집글 수정":"동행 모집하기";$("pasteBox").hidden=!!state.editId;$("wCancel").hidden=!state.editId;$("wSubmit").textContent=state.editId?"수정 저장":"모집글 올리기";
   updCost();
 }
 function updCost(){
   const c=Number($("wStayCost").value),f=$("wFrom").value,t=$("wTo").value,n=f&&t?days(f,t):0;
   $("costBox").hidden=!$("wShare").checked;
-  $("costCalc").innerHTML=c>0&&n>0?`${W.total}명이 ${n}박 나누면 <b>1인 1박 약 €${Math.round(c/W.total/n)}</b> · 1인 총 €${Math.round(c/W.total)}`:"총액 넣으면 1인 1박 얼마인지 글에 같이 나와요";
+  $("costCalc").innerHTML=c>0&&n>0?`${W.total}명이 ${n}박 나누면 <b>1인 1박 약 €${Math.round(c/W.total/n)}</b> · 1인 총 €${Math.round(c/W.total)}`:"1인 1박 금액이 모집글에 표시돼요";
 }
 function setWriteDefaults(){state.editId=null;W.stops=[["",""]];W.style=[];W.g="any";W.total=3;W.now=1;W.stay="호스텔";$("wform").reset();$("wFrom").value=valid(state.q)?state.q.from:"";$("wTo").value=valid(state.q)?state.q.to:"";$("wBmin").value="";$("wBmax").value="";$("wShare").checked=true;$("wPart").checked=true;$("wStayCost").value="";$("pasteIn").value="";$("parsed").innerHTML="";$("eSubmit").textContent=""}
 function startEdit(id){
@@ -764,7 +757,7 @@ function startEdit(id){
   $("wFrom").value=t.from;$("wTo").value=t.to;$("wPart").checked=t.partial;$("wShare").checked=t.share;$("wStayCost").value=t.stayCost||"";$("wBmin").value=t.b[0]||"";$("wBmax").value=t.b[1]||"";$("wIntro").value=t.intro;$("wChat").value=t.chat;
   closeSheet();show("write");
 }
-/* 톡방 글 붙여넣기 */
+/* 글 붙여넣기 */
 function inferY(m){const now=new Date(),cm=now.getMonth()+1;return now.getFullYear()+(m<cm-1?1:0)}
 const ymd3=(y,m,d)=>`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 function parseTalk(raw){
@@ -798,7 +791,7 @@ function applyParse(){
   renderWrite();
   const F=[["날짜",R.from?(R.from===R.to?sl(R.from):`${sl(R.from)}–${sl(R.to)}`):""],["도시",R.stops?R.stops.join(" → "):""],["인원",R.total?`${R.total-(R.now||1)}명 모집`:""],["성별",R.g?GEN[R.g]:""],["숙소",R.stay?R.stay+(R.share?" 같이":""):""],["스타일",R.style?R.style.join("·"):""],["예산",R.b?`€${R.b[0]}–${R.b[1]}`:""],["오픈채팅",R.chat?"링크":""]];
   $("parsed").innerHTML=F.map(([k,v])=>v?`<span><b>${k}</b>${esc(v)}</span>`:`<span class="miss"><b>${k}</b>직접 입력</span>`).join("");
-  toast(F.filter(f=>f[1]).length?"칸 채웠어요. 맞는지 확인해 주세요":"날짜나 도시를 못 찾았어요");
+  toast(F.filter(f=>f[1]).length?"자동으로 채웠어요. 내용을 확인해 주세요":"날짜나 도시를 찾지 못했어요");
 }
 async function submitWrite(e){
   e.preventDefault();
@@ -818,7 +811,7 @@ async function submitWrite(e){
   const t=toTrip(data),wasEdit=!!state.editId;
   setWriteDefaults();renderWrite();await Promise.all([loadTrips(),loadMine()]);
   if(wasEdit){state.seg="mine";show("saved");toast("수정했어요");return}
-  openSheet("모집글을 올렸어요",`<p class="lead" style="margin:0 0 4px">교환학생 단톡방에 그대로 붙여넣으면 돼요. 링크 누르면 일정 겹치는지 보여요.</p><div class="msg" id="shareMsg">${esc(shareText(t))}</div>`,`<button class="btn" id="copyShare">복사하기</button>`,true);
+  openSheet("모집글을 올렸어요",`<p class="lead" style="margin:0 0 4px">단톡방에 붙여넣어 공유해 보세요.</p><div class="msg" id="shareMsg">${esc(shareText(t))}</div>`,`<button class="btn" id="copyShare">복사하기</button>`,true);
 }
 
 /* ---------- 화면 전환 ---------- */
@@ -838,7 +831,7 @@ $("dFrom").addEventListener("change",e=>{state.q.from=e.target.value;if(state.q.
 $("dTo").addEventListener("change",e=>{state.q.to=e.target.value;save();renderFind()});
 $("norm").addEventListener("click",async e=>{
   if(e.target.id==="clearD"){state.q.from="";state.q.to="";save();renderFind()}
-  if(e.target.id==="keepQ"){if(!(await Core.requireLogin("검색 조건을 저장하려면 로그인해 주세요")))return;const {error}=await sb.from("gachiga_searches").insert({q:JSON.parse(JSON.stringify(state.q))});if(error)return fail(error);await loadMine();toast("이 조건 새 글 올라오면 알려 줄게요")}
+  if(e.target.id==="keepQ"){if(!(await Core.requireLogin("검색 조건을 저장하려면 로그인해 주세요")))return;const {error}=await sb.from("gachiga_searches").insert({q:JSON.parse(JSON.stringify(state.q))});if(error)return fail(error);await loadMine();toast("이 조건으로 새 글이 올라오면 알려 드려요")}
 });
 $("setup").addEventListener("click",e=>{if(e.target.closest("#retry"))loadTrips().then(renderFind)});
 $("okOnly").addEventListener("click",()=>{state.ok=!state.ok;renderFind()});
@@ -856,10 +849,10 @@ async function listClick(e){
     if(d.settle)return settleFor(d.settle);
     if(d.open)return openTrip(d.open);
     if(d.edit)return startEdit(d.edit);
-    if(d.copy){const t=byId(d.copy);return copy(shareText(t),"모집글 복사했어요")}
+    if(d.copy){const t=byId(d.copy);return copy(shareText(t),"모집글을 복사했어요")}
     if(d.nowd){const t=D.mine.find(x=>x.id===d.t),n=Math.min(t.total,Math.max(1,t.now+Number(d.nowd)));if(n===t.now)return;const {error}=await sb.from("gachiga_trips").update({now_count:n}).eq("id",t.id);if(error)return fail(error);t.now=n;renderSaved();loadTrips();return}
     if(d.close||d.reopen){const id=d.close||d.reopen;const {error}=await sb.from("gachiga_trips").update({status:d.close?"closed":"open"}).eq("id",id);if(error)return fail(error);await Promise.all([loadMine(),loadTrips()]);renderSaved();return toast(d.close?"마감했어요":"다시 열었어요")}
-    if(d.del){if(!(await confirmSheet("모집글을 삭제할까요?","같이 간 기록이랑 후기도 같이 지워지고 되돌릴 수 없어요. 그냥 안 보이게 하려면 '마감'을 눌러 주세요.","삭제",true)))return;closeSheet();const {error}=await sb.from("gachiga_trips").delete().eq("id",d.del);if(error)return fail(error);await Promise.all([loadMine(),loadTrips()]);renderSaved();return toast("삭제했어요")}
+    if(d.del){if(!(await confirmSheet("모집글을 삭제할까요?","동행 기록과 후기도 함께 삭제되며 되돌릴 수 없어요. 목록에서만 숨기려면 '마감'을 눌러 주세요.","삭제",true)))return;closeSheet();const {error}=await sb.from("gachiga_trips").delete().eq("id",d.del);if(error)return fail(error);await Promise.all([loadMine(),loadTrips()]);renderSaved();return toast("삭제했어요")}
     if(d.approve||d.reject){const uid=d.approve||d.reject;const q=d.approve?sb.from("gachiga_members").update({status:"approved"}).eq("trip_id",d.t).eq("user_id",uid):sb.from("gachiga_members").delete().eq("trip_id",d.t).eq("user_id",uid);const {error}=await q;if(error)return fail(error);await loadMine();renderSaved();return toast(d.approve?"참여를 확인했어요":"목록에서 뺐어요")}
   }
   const c=e.target.closest(".card");if(c&&!b)openTrip(c.dataset.id);
@@ -875,11 +868,11 @@ $("sBody").addEventListener("click",async e=>{
   else if(d.fg){state.q.fGender=d.fg;document.querySelectorAll("[data-fg]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
   else if(d.qapply){const s=D.searches.find(x=>x.id===d.qapply);state.q={where:"",from:"",to:"",fStyle:[],fStay:[],fGender:"any",...s.q};save();await sb.from("gachiga_searches").update({seen_at:new Date().toISOString()}).eq("id",s.id);closeSheet();await loadMine();show("find")}
   else if(d.qdel){await sb.from("gachiga_searches").delete().eq("id",d.qdel);await loadMine();openBell()}
-  else if(d.family){const t=byId(d.family);openSheet("부모님께 일정 보내기",`<p class="lead" style="margin:0 0 4px">부모님께 보내 드릴 일정 링크예요. 로그인 없이 도시별 날짜, 같이 가는 사람, 숙소가 보여요.</p><div class="msg" id="famMsg">${esc(familyText(t))}</div>`,`<button class="btn" id="copyFam">복사해서 보내기</button>`,true)}
-  else if(d.copy){copy(shareText(byId(d.copy)),"링크랑 모집글 복사했어요")}
+  else if(d.family){const t=byId(d.family);openSheet("가족에게 일정 공유",`<p class="lead" style="margin:0 0 4px">로그인 없이 볼 수 있는 일정 링크예요.</p><div class="msg" id="famMsg">${esc(familyText(t))}</div>`,`<button class="btn" id="copyFam">복사해서 보내기</button>`,true)}
+  else if(d.copy){copy(shareText(byId(d.copy)),"복사했어요")}
   else if(d.report){Core.report("gachiga_trip",d.report)}
-  else if(d.card){if(await Core.requireLogin("여행 MBTI 하려면 로그인해 주세요"))Core.openAccount()}
-  else if(d.joinreq){if(!(await Core.requireLogin()))return;const {error}=await sb.from("gachiga_members").insert({trip_id:d.joinreq});if(error)return fail(error);await loadMine();openTrip(d.joinreq);toast("글쓴이한테 확인 요청 보냈어요")}
+  else if(d.card){if(await Core.requireLogin("여행 성향은 로그인 후 입력할 수 있어요"))Core.openAccount()}
+  else if(d.joinreq){if(!(await Core.requireLogin()))return;const {error}=await sb.from("gachiga_members").insert({trip_id:d.joinreq});if(error)return fail(error);await loadMine();openTrip(d.joinreq);toast("작성자에게 확인을 요청했어요")}
   else if(d.leave){const {error}=await sb.from("gachiga_members").delete().eq("trip_id",d.leave).eq("user_id",me());if(error)return fail(error);await loadMine();openTrip(d.leave)}
   else if(d.settle){settleFor(d.settle)}
   else if(d.rt){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}
@@ -905,7 +898,7 @@ document.querySelectorAll("[data-sg]").forEach(b=>b.addEventListener("click",()=
 /* 정산 이벤트 */
 $("sRefresh").addEventListener("click",async()=>{await loadGroups();renderSettle();toast("새로고침했어요")});
 $("gsel").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.gnew){openSheet("새 정산",`<div class="field"><label class="flabel" for="gTitle">여행 이름</label><input class="in" id="gTitle" maxlength="40" placeholder="예: 프라하 → 빈 겨울 여행"></div><div class="field"><label class="flabel" for="gNames">같이 간 사람 <span class="hint">쉼표로 구분</span></label><input class="in" id="gNames" maxlength="120" value="${esc(((Core.profile&&Core.profile.nickname)||"나")+", ")}" placeholder="나, 지수, 민아"></div>`,`<button class="btn" id="gCreate">만들기</button>`,true);return}
+  if(b.dataset.gnew){openSheet("새 정산",`<div class="field"><label class="flabel" for="gTitle">여행 이름</label><input class="in" id="gTitle" maxlength="40" placeholder="예: 프라하 → 빈 겨울 여행"></div><div class="field"><label class="flabel" for="gNames">함께한 사람 <span class="hint">쉼표로 구분</span></label><input class="in" id="gNames" maxlength="120" value="${esc(((Core.profile&&Core.profile.nickname)||"나")+", ")}" placeholder="나, 지수, 민아"></div>`,`<button class="btn" id="gCreate">만들기</button>`,true);return}
   state.gi=b.dataset.gi;save();exDraft.among=null;await loadGroup();renderSettle()});
 $("sFoot").addEventListener("click",async e=>{if(e.target.id!=="gCreate")return;const title=$("gTitle").value.trim();if(!title)return toast("여행 이름을 적어 주세요");const names=$("gNames").value.split(/[,，]/).map(x=>x.trim()).filter(Boolean);e.target.disabled=true;closeSheet();await newGroup(title,null,names);renderSettle()});
 $("settleBody").addEventListener("click",async e=>{

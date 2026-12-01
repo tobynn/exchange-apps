@@ -88,7 +88,7 @@
   function openLogin(reason, s) {
     step = s || 'email';
     if (step === 'email') {
-      ui.openSheet('로그인', `<p class="lead" style="margin:0 0 14px">${esc(reason || '비번 없이 이메일 코드로 로그인해요.')}</p>
+      ui.openSheet('로그인', `<p class="lead" style="margin:0 0 14px">${esc(reason || '이메일로 받은 인증 코드로 로그인해요.')}</p>
         <div class="field"><label class="flabel" for="cxEmail">이메일</label>
         <input class="in" id="cxEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" value="${esc(emailSent)}">
         <div class="cx-note">학교 메일로 로그인하면 <b>학교 인증</b> 배지가 붙어요.</div>
@@ -96,7 +96,7 @@
         `<button class="btn" data-cx="send">코드 받기</button>`, true);
       setTimeout(() => $('cxEmail') && $('cxEmail').focus(), 360);
     } else if (step === 'code') {
-      ui.openSheet('코드 입력', `<p class="lead" style="margin:0 0 14px"><b>${esc(emailSent)}</b>로 코드 보냈어요. 안 오면 스팸함도 봐 주세요.</p>
+      ui.openSheet('코드 입력', `<p class="lead" style="margin:0 0 14px"><b>${esc(emailSent)}</b>로 인증 코드를 보냈어요. 메일이 없으면 스팸함을 확인해 주세요.</p>
         <input class="in cx-code" id="cxCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="${'0'.repeat(OTP)}" aria-label="받은 코드">
         <div class="cx-err" id="cxErr" role="alert"></div>
         <div class="cx-row"><button class="cx-link" data-cx="back">이메일 다시 입력</button><button class="cx-link" data-cx="resend" id="cxResend"></button></div>`,
@@ -104,7 +104,7 @@
       tick(); clearInterval(timer); timer = setInterval(tick, 1000);
       setTimeout(() => $('cxCode') && $('cxCode').focus(), 360);
     } else {
-      ui.openSheet('프로필 만들기', `<p class="lead" style="margin:0 0 14px">글에 같이 보이는 정보예요. 이메일은 안 보여요.</p>${profileFields(profile || {})}
+      ui.openSheet('프로필 만들기', `<p class="lead" style="margin:0 0 14px">다른 사용자에게 보이는 정보예요. 이메일은 공개되지 않아요.</p>${profileFields(profile || {})}
         <div class="cx-err" id="cxErr" role="alert"></div>`, `<button class="btn" data-cx="saveProfile">시작하기</button>`, false);
     }
   }
@@ -133,7 +133,7 @@
     busy(btn, false, '로그인');
     if (error) return showErr(msg(error));
     user = data.user; await loadProfile(); emit();
-    if (profile) { ui.closeSheet(); ui.toast(`${profile.nickname}님 어서 와요`); finish(true); }
+    if (profile) { ui.closeSheet(); ui.toast(`${profile.nickname}님, 반가워요`); finish(true); }
     else openLogin('', 'profile');
   }
 
@@ -225,7 +225,7 @@
     if (!user) return requireLogin('신고하려면 로그인이 필요해요');
     reportTarget = { kind, id };
     const R = ['사기가 의심돼요', '부적절한 내용이에요', '스팸·광고예요', '이미 끝난 글이에요'];
-    ui.openSheet('신고하기', `<p class="lead" style="margin:0 0 12px">운영자가 보고 처리해요. 누가 신고했는지는 상대가 몰라요.</p>
+    ui.openSheet('신고하기', `<p class="lead" style="margin:0 0 12px">신고자는 상대에게 공개되지 않아요.</p>
       <div class="pick" id="cxReasons">${R.map(r => `<button type="button" class="chip" data-cxr="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join('')}</div>
       <textarea class="in" id="cxRep" maxlength="400" style="margin-top:12px" placeholder="자세한 내용 (선택)"></textarea><div class="cx-err" id="cxErr" role="alert"></div>`,
       `<button class="btn" data-cx="sendReport">신고하기</button>`, true);
@@ -239,7 +239,7 @@
     const { error } = await sb.from('reports').insert({ kind: reportTarget.kind, target_id: String(reportTarget.id), reason: reason.slice(0, 500) });
     busy(btn, false);
     if (error) return showErr(msg(error));
-    ui.closeSheet(); ui.toast('신고 접수됐어요');
+    ui.closeSheet(); ui.toast('신고가 접수됐어요');
   }
 
   // ---------- 사진 ----------

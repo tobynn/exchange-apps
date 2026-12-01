@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)">
-<meta name="description" content="교환학생 귀국 처분 · 중고 거래">
+<meta name="description" content="교환학생 중고 거래">
 <title>바통 · 교환학생 물품 양도</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e5482a'/%3E%3Cpath d='M9 22 23 10' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE everyday utility: quiet, exact, nothing decorative
    IDEA a relay handoff slip: who leaves when, who arrives when, and who carries the things across the gap
@@ -19,12 +17,12 @@
    COLOUR white ground, near-black ink, warm greys, one tomato accent only for prices, savings and the main action
    TYPE Inter for Latin and figures + Noto Sans KR for Hangul, four sizes
    LAYOUT one 480px column; four tabs (browse, checklist, post, my deals); details and forms open as sheets */
-:root{color-scheme:light;--bg:#ffffff;--ink:#1d1c1a;--ink2:#55534e;--ink3:#8f8c85;--line:#ecebe7;--soft:#f4f3ef;--soft2:#e8e6e0;--accent:#e5482a;--accentSoft:#fdeee9;--brand:#ffd43b;--onbrand:#1d1c1a;--tape:#ffd43b}
+:root{color-scheme:light;--bg:#ffffff;--ink:#191f28;--ink2:#4e5968;--ink3:#8b95a1;--line:#eef0f3;--soft:#f2f4f6;--soft2:#e5e8eb;--accent:#f04452;--accentSoft:#ffeef0;--brand:#3182f6;--onbrand:#ffffff;--brandSoft:#e8f3ff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.005em;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
@@ -278,31 +276,18 @@ textarea.in{height:auto;min-height:84px;padding:12px 14px;resize:vertical}
 .arrive[hidden],.seg[hidden]{display:none!important}
 .slist button{display:block!important}.slist button small{display:block;margin-top:1px}
 
-/* look: 이삿짐 박스 테이프 */
-.top{background:var(--tape);margin:0 -20px;padding:16px 20px 18px;border-radius:0 0 22px 22px}
-.top .brand{font-family:"Do Hyeon",sans-serif;font-size:20px;color:var(--ink);letter-spacing:0}
-.top .acct{background:rgba(29,28,26,.1);color:var(--ink)}
-.school{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:32px;letter-spacing:-.01em;margin-top:10px}
-.school svg{color:var(--ink)}
-.term{color:var(--ink);opacity:.7}
-.arrive{background:#fff;border-radius:14px}
-.arrive input{background:var(--soft)}
-.seg{background:rgba(29,28,26,.1)}
-.seg button{color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--tape);box-shadow:none}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff}
-.price{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:17px;background:var(--tape);color:var(--ink);padding:3px 10px 2px 18px;border-radius:4px 6px 6px 4px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);position:relative}
-.price::before{content:"";position:absolute;left:8px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#fff}
-.price.acc{color:var(--ink);background:#ffe58a}
-.ptitle{font-size:17px}
-.btn{background:var(--ink);color:#fff}
-.btn.acc{background:var(--tape);color:var(--ink)}
+/* clean */
+.brand{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.acct{background:var(--soft);color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--brandSoft);color:var(--brand);font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .tab[aria-current=page]{color:var(--ink)}
-.tab[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--tape)}
-.toggle input:checked{background:var(--ink)}
-.bub.me{background:var(--tape);color:var(--ink)}
-.empty b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:21px}
-
+.btn{background:var(--brand);color:#fff;border-radius:12px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.toggle input:checked,.tg input:checked{background:var(--brand)}
+.bub.me{background:var(--brand);color:#fff}
+.empty b{font-size:17px}
+.price{font-weight:700}
 </style>
 </head>
 <body>
@@ -316,7 +301,7 @@ textarea.in{height:auto;min-height:84px;padding:12px 14px;resize:vertical}
         <div><label for="arriveIn">내 도착일</label><b id="arriveTxt"></b></div>
         <input type="date" id="arriveIn" aria-label="내 도착일 선택">
       </div>
-      <div class="seg" role="group" aria-label="보기"><button data-b="posts" aria-pressed="true">양도글</button><button data-b="wants" aria-pressed="false">구해요</button><button data-b="keepers" aria-pressed="false">짐 보관</button></div>
+      <div class="seg" role="group" aria-label="보기"><button data-b="posts" aria-pressed="true">양도글</button><button data-b="wants" aria-pressed="false">구해요</button><button data-b="keepers" aria-pressed="false">보관</button></div>
     </header>
     <div id="setup"></div>
     <div id="b-posts">
@@ -324,7 +309,7 @@ textarea.in{height:auto;min-height:84px;padding:12px 14px;resize:vertical}
       <div class="chips" id="cats" role="group" aria-label="카테고리"></div>
       <div class="bar">
         <label class="toggle"><input type="checkbox" id="onlyOk">받을 수 있는 글만</label>
-        <select class="sort" id="sort" aria-label="정렬"><option value="match">받기 쉬운 순</option><option value="save">많이 아끼는 순</option><option value="leave">출국 빠른 순</option><option value="new">최신 순</option></select>
+        <select class="sort" id="sort" aria-label="정렬"><option value="match">받기 쉬운 순</option><option value="save">할인 많은 순</option><option value="leave">출국 빠른 순</option><option value="new">최신 순</option></select>
       </div>
       <div class="summary" id="summary"></div>
       <div id="feed"></div>
@@ -334,14 +319,14 @@ textarea.in{height:auto;min-height:84px;padding:12px 14px;resize:vertical}
       <div id="wantList"></div>
     </div>
     <div id="b-keepers" hidden>
-      <p class="lead" style="margin:14px 0 4px">내가 떠나고 다음 사람이 올 때까지 짐 맡아 주는 사람들이에요. 맡길 친구 없을 때 써요.</p>
+      <p class="lead" style="margin:14px 0 4px">출국 후 다음 학생이 도착할 때까지 물건을 보관해 줘요.</p>
       <div id="keeperList"></div>
     </div>
-    <p class="foot"><a href="gachiga.html">여행 동행은 같이가에서</a></p>
+    <p class="foot"><a href="gachiga.html">여행 동행 찾기는 같이가</a></p>
   </section>
 
   <section id="v-check" hidden>
-    <h2>도착하면 바로 필요한 것</h2>
+    <h2>입주 준비물</h2>
     <p class="lead" id="ckLead"></p>
     <div class="prog"><i id="ckProg"></i></div>
     <div class="meta" id="ckCount" style="margin-bottom:6px"></div>
@@ -350,9 +335,9 @@ textarea.in{height:auto;min-height:84px;padding:12px 14px;resize:vertical}
 
   <section id="v-post" hidden>
     <h2 id="postTitle">올리기</h2>
-    <div class="seg" id="formSeg" role="group" aria-label="글 종류" style="margin:12px 0 16px"><button data-f="post" aria-pressed="true">양도글</button><button data-f="want" aria-pressed="false">구해요</button><button data-f="keep" aria-pressed="false">짐 맡아 주기</button></div>
+    <div class="seg" id="formSeg" role="group" aria-label="글 종류" style="margin:12px 0 16px"><button data-f="post" aria-pressed="true">양도글</button><button data-f="want" aria-pressed="false">구해요</button><button data-f="keep" aria-pressed="false">보관 등록</button></div>
     <form id="pform" novalidate>
-      <p class="lead">출국일이랑 어떻게 넘길지 적어 두면, 새로 오는 사람이 자기 도착일에 받을 수 있는지 알 수 있어요.</p>
+      <p class="lead">출국일과 전달 방법을 알려 주세요.</p>
       <div class="row2">
         <div class="field"><label for="fSchool">학교</label><select class="in" id="fSchool"></select><div class="err" id="eSchool">학교를 골라 주세요</div></div>
         <div class="field"><label for="fLeave">출국일</label><input class="in" type="date" id="fLeave"><div class="err" id="eLeave">출국일을 골라 주세요</div></div>
@@ -360,33 +345,33 @@ textarea.in{height:auto;min-height:84px;padding:12px 14px;resize:vertical}
       <div class="helper" id="fDist" style="margin:-8px 0 18px"></div>
       <div class="field"><label for="fDorm">기숙사·지역</label><input class="in" id="fDorm" maxlength="60" placeholder="예: Studentenstadt Freimann"></div>
       <div class="field">
-        <span class="flabel">넘기는 방법 <span class="hint">여러 개 고를 수 있어요</span></span>
+        <span class="flabel">전달 방법 <span class="hint">여러 개 고를 수 있어요</span></span>
         <div class="opt on" id="oDirect"><label><input type="checkbox" id="mDirect" checked>출국 전 직거래</label></div>
         <div class="opt" id="oFriend"><label><input type="checkbox" id="mFriend">친구에게 맡기기</label>
           <div class="sub row2"><input class="in" id="fFriend" maxlength="16" placeholder="친구 이름" aria-label="친구 이름"><input class="in" type="date" id="fUntil" aria-label="맡길 수 있는 마지막 날"></div></div>
-        <div class="opt" id="oKeeper"><label><input type="checkbox" id="mKeeper">보관 부탁하기<span class="desc">친구가 없을 때</span></label>
-          <div class="sub"><select class="in" id="fKeeper" aria-label="누구한테 맡길지"></select></div></div>
+        <div class="opt" id="oKeeper"><label><input type="checkbox" id="mKeeper">보관해 줄 학생에게 맡기기<span class="desc">친구가 없을 때</span></label>
+          <div class="sub"><select class="in" id="fKeeper" aria-label="보관할 학생 선택"></select></div></div>
         <div class="opt" id="oLocker"><label><input type="checkbox" id="mLocker">보관함에 넣어 두기</label>
           <div class="sub"><input class="in" id="fPlace" maxlength="40" placeholder="보관 장소 (예: 역 근처 셀프스토리지)" aria-label="보관 장소"><input class="in" type="number" min="0" step="0.5" id="fFee" placeholder="하루 요금 €" aria-label="하루 보관 요금 유로"></div></div>
         <div class="field" style="margin:10px 0 0"><label for="fSplit" style="font-weight:500;color:var(--ink2);font-size:13px">보관 비용은</label><select class="in" id="fSplit"><option value="buyer">받는 사람이 내요</option><option value="half">반반 나눠요</option><option value="seller">제가 낼게요</option></select></div>
-        <div class="err" id="eMethod">넘기는 방법을 하나 이상 골라 주세요</div>
+        <div class="err" id="eMethod">전달 방법을 선택해 주세요</div>
       </div>
       <div class="field">
-        <span class="flabel">물건 <span class="hint">사진은 자동으로 줄여서 올려요</span></span>
+        <span class="flabel">물건 </span>
         <div class="items" id="fItems"></div>
         <button type="button" class="add" id="addItem">+ 물건 추가</button>
         <div class="err" id="eItems">물건 이름과 가격을 하나 이상 적어 주세요</div>
       </div>
-      <div class="field"><label for="fBundle">한꺼번에 사면 (€) <span class="hint" id="sumHint"></span></label><input class="in" type="number" min="0" id="fBundle" placeholder="비워 두면 하나씩만 팔아요"></div>
+      <div class="field"><label for="fBundle">묶음 가격 (€) <span class="hint" id="sumHint"></span></label><input class="in" type="number" min="0" id="fBundle" placeholder="비워 두면 개별 판매만 해요"></div>
       <div class="field"><label for="fPay">받을 송금 방법</label><input class="in" id="fPay" maxlength="80" placeholder="예: 토스 송금, 계좌이체(원화), 현금(€)"></div>
-      <div class="field"><label for="fChat">카카오톡 오픈채팅 링크 <span class="hint">안 넣어도 앱 채팅으로 돼요</span></label><input class="in" id="fChat" inputmode="url" placeholder="https://open.kakao.com/o/..."><div class="err" id="eChat">https://open.kakao.com/ 으로 시작하는 링크만 넣을 수 있어요</div></div>
-      <div class="field"><label for="fNote">한마디 <span class="hint">선택</span></label><textarea class="in" id="fNote" maxlength="500" placeholder="상태, 픽업 장소, 한꺼번에 사면 할인 여부 등"></textarea></div>
+      <div class="field"><label for="fChat">카카오톡 오픈채팅 링크 <span class="hint">선택</span></label><input class="in" id="fChat" inputmode="url" placeholder="https://open.kakao.com/o/..."><div class="err" id="eChat">https://open.kakao.com/ 으로 시작하는 링크만 넣을 수 있어요</div></div>
+      <div class="field"><label for="fNote">한마디 <span class="hint">선택</span></label><textarea class="in" id="fNote" maxlength="500" placeholder="상태, 픽업 장소 등"></textarea></div>
       <div class="err" id="eSubmit" role="alert"></div>
       <button class="btn" type="submit" id="pSubmit">양도글 올리기</button>
       <button class="btn ghost" type="button" id="pCancel" hidden style="margin-top:8px">수정 취소</button>
     </form>
     <form id="wform" novalidate hidden>
-      <p class="lead">도착일이랑 필요한 거 올려 두면 귀국하는 사람이 보고 연락 줘요.</p>
+      <p class="lead">도착일과 필요한 물건을 알려 주세요.</p>
       <div class="row2">
         <div class="field"><label for="wSchool">학교</label><select class="in" id="wSchool"></select><div class="err" id="ewSchool">학교를 골라 주세요</div></div>
         <div class="field"><label for="wArrive">도착일</label><input class="in" type="date" id="wArrive"><div class="err" id="ewArrive">도착일을 골라 주세요</div></div>
@@ -399,7 +384,7 @@ textarea.in{height:auto;min-height:84px;padding:12px 14px;resize:vertical}
       <button class="btn" type="submit">구해요 올리기</button>
     </form>
     <form id="kform" novalidate hidden>
-      <p class="lead">1년 있는 교환학생이나 현지 유학생이면 방학 동안 짐 맡아 주고 용돈 벌 수 있어요.</p>
+      <p class="lead">학기 사이에 물건을 보관해 줄 수 있다면 등록해 주세요.</p>
       <div class="row2">
         <div class="field"><label for="kSchool">학교</label><select class="in" id="kSchool"></select><div class="err" id="ekSchool">학교를 골라 주세요</div></div>
         <div class="field"><label for="kKind">나는</label><select class="in" id="kKind"><option>1년 교환학생</option><option>현지 학부생</option><option>현지 석사생</option><option>워홀·직장인</option></select></div>
@@ -411,13 +396,13 @@ textarea.in{height:auto;min-height:84px;padding:12px 14px;resize:vertical}
       <div class="field"><label for="kNote">한마디 <span class="hint">선택</span></label><input class="in" id="kNote" maxlength="300" placeholder="예: 같은 기숙사면 방까지 옮겨 드려요"></div>
       <div class="field"><label for="kChat">카카오톡 오픈채팅 링크</label><input class="in" id="kChat" inputmode="url" placeholder="https://open.kakao.com/o/..."><div class="err" id="ekChat">https://open.kakao.com/ 으로 시작하는 링크를 넣어 주세요</div></div>
       <div class="err" id="ekSubmit" role="alert"></div>
-      <button class="btn" type="submit">짐 맡아 주기 올리기</button>
+      <button class="btn" type="submit">보관 등록하기</button>
     </form>
   </section>
 
   <section id="v-mine" hidden>
     <div class="toprow" style="padding-top:14px"><h2 style="margin:8px 0 4px">내 거래</h2><button class="acct" id="refreshBtn">새로고침</button></div>
-    <p class="lead">요청, 입금 확인, 보관함 비번 다 여기서 봐요. 송금은 토스 같은 걸로 따로 해요.</p>
+    <p class="lead">요청과 거래 상태를 확인할 수 있어요. 송금은 앱 밖에서 해요.</p>
     <div class="seg" role="group" aria-label="거래 구분" style="margin:0 0 6px"><button data-m="sent" aria-pressed="true">보낸 요청<i class="dotn" id="dSent" hidden></i></button><button data-m="recv" aria-pressed="false">받은 요청<i class="dotn" id="dRecv" hidden></i></button><button data-m="mine" aria-pressed="false">내 글</button></div>
     <div id="mineList"></div>
   </section>
@@ -459,7 +444,7 @@ const mdw=s=>`${md(s)} (${WD[pd(s).getDay()]})`;
 const eur=n=>"€"+(Math.round(Number(n)*10)/10).toLocaleString("ko-KR");
 const okChat=u=>/^https:\/\/open\.kakao\.com\/\S+$/.test(u);
 const hm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
-const CATS=[["all","전체"],["bundle","한꺼번에"],["free","나눔"],["kitchen","주방"],["bed","침구"],["home","생활"],["elec","전자"],["etc","기타"]];
+const CATS=[["all","전체"],["bundle","묶음"],["free","나눔"],["kitchen","주방"],["bed","침구"],["home","생활"],["elec","전자"],["etc","기타"]];
 const CATN={kitchen:"주방",bed:"침구",home:"생활",elec:"전자",etc:"기타"};
 const ICON={kitchen:'<path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M2 10h20M9 6.5c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5"/>',bed:'<path d="M3 19v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 16h18"/><path d="M6.5 10V7.5a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5V10"/>',home:'<path d="M12 7.5a2 2 0 1 1 2-2"/><path d="M12 7.5V9l9 6.5H3L12 9"/>',elec:'<path d="M9 3v5M15 3v5M7 8h10v3.5a5 5 0 0 1-10 0zM12 16.5V21"/>',etc:'<path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/>',rice:'<rect x="4" y="8.5" width="16" height="11.5" rx="4"/><path d="M7 8.5V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1.5M10 14h4"/>',kettle:'<path d="M5.5 20h11l-1.3-9.5H6.8z"/><path d="M8 10.5 8.6 6h4.8l.6 4.5M16.4 12h1.6a2 2 0 0 1 0 4h-1.1M6.3 13 4 10.5"/>',pan:'<circle cx="9.5" cy="13" r="6"/><path d="m14.6 9.8 6.4-4"/>',heat:'<rect x="3" y="6.5" width="18" height="12" rx="2.5"/><path d="M8 10c.9.9-.9 2.1 0 3M12 10c.9.9-.9 2.1 0 3M16 10c.9.9-.9 2.1 0 3"/>',bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="m6 16 4-7h6l2 7M10 9 8.6 6H7M16 9l-4 7"/>',monitor:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',keyboard:'<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 10.5h.01M9 10.5h.01M12 10.5h.01M15 10.5h.01M18 10.5h.01M7.5 13.8h9"/>',lamp:'<path d="M8 3.5h8l3 7H5z"/><path d="M12 10.5V18M8 20.5h8"/>',mirror:'<rect x="7" y="3" width="10" height="15" rx="5"/><path d="M9 21h6M12 18v3"/>',table:'<path d="M3 9h18M6 9 4 20M18 9l2 11M8 14h8"/>',umbrella:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 1-4 0"/>',micro:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><rect x="5.5" y="8" width="10" height="8" rx="1"/><path d="M18.5 9v.01M18.5 12v.01"/>',toaster:'<path d="M4 19v-7.5A5.5 5.5 0 0 1 9.5 6h5a5.5 5.5 0 0 1 5.5 5.5V19z"/><path d="M9.5 6V4M14.5 6V4M4 15h16"/>',board:'<rect x="3" y="8" width="14" height="12" rx="2"/><path d="M17 11h2.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H17M7 4l3 4"/>',coffee:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8.5 3c0 1.5 1 1.5 1 3M12.5 3c0 1.5 1 1.5 1 3"/>',box:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18V6.5A1.5 1.5 0 0 0 19.5 5h-15A1.5 1.5 0 0 0 3 6.5z"/>',ladle:'<path d="m15 3.5-4.6 9"/><path d="M4 13.5h9a4.5 4.5 0 0 1-9 0z"/>',grill:'<rect x="3" y="8.5" width="18" height="9" rx="2"/><path d="M7 8.5v9M11 8.5v9M15 8.5v9M6 17.5 5 21M18 17.5l1 3.5"/>',dryer:'<path d="M4 6h9a4 4 0 0 1 0 8H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="m10 14 1 6.5h3l-1.3-6.5M17.5 10H21"/>',cable:'<path d="M8 3v4M12 3v4M6 7h8v3.5a4 4 0 0 1-8 0zM10 14.5v2.5a4 4 0 0 0 4 4h5"/>',cushion:'<path d="M5 6.5c4-2 10-2 14 0 2 4 2 7 0 11-4 2-10 2-14 0-2-4-2-7 0-11z"/>',mat:'<circle cx="7" cy="12" r="4"/><path d="M7 8h13v8H7M7 12h.01"/>',bowl:'<path d="M3 11h18a9 7 0 0 1-18 0z"/><path d="M9 20.5h6M15 3l-2 5"/>',rack:'<path d="M4 20 12 4l8 16M7 14h10M9 10h6"/>',basket:'<path d="M4 9.5h16l-2 10.5H6z"/><path d="m8 9.5 3-5.5M16 9.5l-3-5.5"/>'};
 const KW=[["밥솥","rice"],["포트","kettle"],["팬","pan"],["냄비","kitchen"],["장판","heat"],["이불","bed"],["베개","bed"],["멀티탭","elec"],["어댑터","elec"],["건조대","rack"],["행거","home"],["자전거","bike"],["바이크","bike"],["라이트","lamp"],["모니터","monitor"],["키보드","keyboard"],["램프","lamp"],["조명","lamp"],["스탠드","lamp"],["거울","mirror"],["테이블","table"],["우산","umbrella"],["전자레인지","micro"],["토스터","toaster"],["도마","board"],["드리퍼","coffee"],["커피","coffee"],["김치통","box"],["수납","box"],["국자","ladle"],["그릴","grill"],["드라이기","dryer"],["케이블","cable"],["쿠션","cushion"],["매트","mat"],["그릇","bowl"],["바구니","basket"]];
@@ -527,11 +512,11 @@ function keeperCost(k,gap){return k.fee.t==="free"?0:k.fee.t==="flat"?k.fee.v:ga
 function match(p,arr){
   const c=city(p.school),gap=days(p.leave,arr),m=p.m;
   if(gap<=0&&m.direct)return{k:"direct",rank:0,badge:"직접 받기",mid:`${-gap+1}일 함께`,why:`${md(arr)}부터 ${md(p.leave)}까지 둘 다 ${c}에 있어요`};
-  if(gap>0&&m.friend&&days(arr,m.friend.until)>=0)return{k:"friend",rank:1,badge:`친구 ${m.friend.name}에게 받기`,mid:`${gap}일 비어요`,why:`${md(m.friend.until)}까지 친구가 맡아 둬요`};
-  if(gap>0&&m.keeper){const k=keeperOf(m.keeper.id);if(k&&days(arr,k.to)>=0){const b=keeperCost(k,gap)*share(p.split);return{k:"keeper",rank:1.5,badge:`보관 ${k.name}에게 받기${b>0?` · 내가 낼 돈 ${eur(b)}`:""}`,mid:`${gap}일 비어요`,why:`${md(k.to)}까지 맡아 줘요 · 보관비 ${feeTxt(k.fee)}${p.split==="half"?" 반반":p.split==="seller"?" (판매자 부담)":""}`,mine:b}}}
-  if(gap>0&&m.locker){const c2=gap*Number(m.locker.fee||0),b=c2*share(p.split);return{k:"locker",rank:2,badge:`보관함 ${gap}일 · 내가 낼 돈 ${eur(b)}`,mid:`${gap}일 비어요`,why:p.split==="half"?`보관비 ${eur(c2)}를 반반 나눠요`:p.split==="seller"?"보관비는 판매자가 내요":`보관비 ${eur(c2)}는 받는 사람이 내요`,mine:b}}
-  if(gap<=0)return{k:"none",rank:3,badge:"직거래 불가",mid:`${-gap+1}일 함께`,why:"이 글은 다른 방법으로만 넘겨요"};
-  return{k:"none",rank:3,badge:"일정이 안 맞아요",mid:`${gap}일 비어요`,why:m.direct?`${md(p.leave)} 전에 오면 직거래 가능`:"직거래만 되는 글이에요"};
+  if(gap>0&&m.friend&&days(arr,m.friend.until)>=0)return{k:"friend",rank:1,badge:`친구 ${m.friend.name}에게 받기`,mid:`${gap}일 차이`,why:`${md(m.friend.until)}까지 친구가 맡아 둬요`};
+  if(gap>0&&m.keeper){const k=keeperOf(m.keeper.id);if(k&&days(arr,k.to)>=0){const b=keeperCost(k,gap)*share(p.split);return{k:"keeper",rank:1.5,badge:`보관 ${k.name}에게 받기${b>0?` · 예상 비용 ${eur(b)}`:""}`,mid:`${gap}일 차이`,why:`${md(k.to)}까지 맡아 줘요 · 보관비 ${feeTxt(k.fee)}${p.split==="half"?" 반반":p.split==="seller"?" (판매자 부담)":""}`,mine:b}}}
+  if(gap>0&&m.locker){const c2=gap*Number(m.locker.fee||0),b=c2*share(p.split);return{k:"locker",rank:2,badge:`보관함 ${gap}일 · 예상 비용 ${eur(b)}`,mid:`${gap}일 차이`,why:p.split==="half"?`보관비 ${eur(c2)}를 반반 나눠요`:p.split==="seller"?"보관비는 판매자가 내요":`보관비 ${eur(c2)}는 받는 사람이 내요`,mine:b}}
+  if(gap<=0)return{k:"none",rank:3,badge:"직거래 불가",mid:`${-gap+1}일 함께`,why:"직거래가 불가능한 글이에요"};
+  return{k:"none",rank:3,badge:"일정이 안 맞아요",mid:`${gap}일 차이`,why:m.direct?`${md(p.leave)} 전에 오면 직거래 가능`:"직거래만 되는 글이에요"};
 }
 const wantCount=(p,i)=>{const k=ckOf(i);return k?allWants().filter(w=>w.need.includes(k)&&w.userId!==me()).length:0};
 const postWanted=p=>{const ks=new Set(live(p).map(ckOf).filter(Boolean));return allWants().filter(w=>w.need.some(n=>ks.has(n))).length};
@@ -542,7 +527,7 @@ function lineHTML(p,mt){
 }
 const thumbImg=i=>i.img?`<img alt="" loading="lazy" src="${esc(i.img)}">`:ico(icoKey(i));
 function thumbs(p,hi){const show=p.items.slice(0,6),rest=p.items.length-show.length;return show.map((i,ix)=>`<span class="th${hi.includes(ix)?" hit":""}${i.sold?" sold":""}" title="${esc(i.n)}">${thumbImg(i)}</span>`).join("")+(rest>0?`<span class="th more">+${rest}</span>`:"")}
-const priceTag=p=>{const b=bundleOf(p),v=payOf(p);return v===0?`<span class="price acc">나눔</span>`:b!=null?`<span class="price acc">한꺼번에 ${eur(b)}</span>`:`<span class="price">개별 ${eur(v)}</span>`};
+const priceTag=p=>{const b=bundleOf(p),v=payOf(p);return v===0?`<span class="price acc">나눔</span>`:b!=null?`<span class="price acc">묶음 ${eur(b)}</span>`:`<span class="price">개별 ${eur(v)}</span>`};
 const verTag=v=>v?`<span class="ver">학교 인증</span>`:"";
 
 /* ---------- 둘러보기 ---------- */
@@ -567,9 +552,9 @@ function renderPosts(){
   $("feed").innerHTML=list.length?list.map(({p,mt,hi})=>{
     const cats=[...new Set(live(p).map(i=>CATN[i.c]))].slice(0,3).join("·"),sp=savePct(p),wc=postWanted(p),mine=p.sellerId===me();
     return `<article class="post" role="button" tabindex="0" data-id="${esc(p.id)}"><div class="phead"><span class="ptitle">${esc(p.seller)}의 ${live(p).length}가지${verTag(p.ver)}</span>${priceTag(p)}</div>
-      <div class="meta">${[esc(p.dorm),cats].filter(Boolean).join(" · ")}</div>${sp>0?`<div class="meta save">새 거 사면 ${eur(newSum(p))} · ${sp}% 아껴요</div>`:""}<div class="thumbs">${thumbs(p,hi)}</div>
+      <div class="meta">${[esc(p.dorm),cats].filter(Boolean).join(" · ")}</div>${sp>0?`<div class="meta save">새 제품보다 ${sp}% 저렴</div>`:""}<div class="thumbs">${thumbs(p,hi)}</div>
       <div class="hand">${lineHTML(p,mt)}</div><div class="badges">${mine?`<span class="badge b-me">내 글</span>`:`<span class="badge b-${mt.k}">${esc(mt.badge)}</span>`}${wc?`<span class="badge b-want">찾는 사람 ${wc}명</span>`:""}</div><span class="why">${esc(mt.why)}</span></article>`}).join("")
-    :`<div class="empty"><b>${total?"조건에 맞는 글이 없어요":"아직 양도글이 없어요"}</b>${total?"필터를 줄이거나 도착일을 바꿔 보세요":"구해요 글 먼저 올려 두면 판매자가 연락 줘요."}</div>`;
+    :`<div class="empty"><b>${total?"조건에 맞는 글이 없어요":"아직 양도글이 없어요"}</b>${total?"필터를 줄이거나 도착일을 바꿔 보세요":"구해요 글을 올리면 판매자가 연락할 수 있어요."}</div>`;
 }
 function weekKey(s){const d=pd(s);return [d.getFullYear(),d.getMonth(),Math.min(4,Math.ceil(d.getDate()/7))]}
 function histHTML(ws,pivot){
@@ -581,14 +566,14 @@ function histHTML(ws,pivot){
 function renderWants(){
   if(Core.configured&&!D.cache[state.school]){$("hist").innerHTML="";$("wantList").innerHTML=`<div class="loading">불러오는 중…</div>`;return}
   const ws=allWants(),mine=allPosts();
-  $("hist").innerHTML=ws.length?`<h3>다음 학기 도착 ${ws.length}명</h3><p>${esc(sname(state.school))} · 구해요 글 기준이에요. 떠나는 날을 정할 때 참고하세요.</p>${histHTML(ws)}`:`<h3>아직 구해요 글이 없어요</h3><p>도착일과 필요한 물건을 먼저 올려 보세요.</p>`;
+  $("hist").innerHTML=ws.length?`<h3>다음 학기 도착 ${ws.length}명</h3><p>${esc(sname(state.school))} · 구해요 글 기준</p>${histHTML(ws)}`:`<h3>아직 구해요 글이 없어요</h3><p>도착일과 필요한 물건을 먼저 올려 보세요.</p>`;
   $("wantList").innerHTML=ws.map(w=>{
     const offer=mine.filter(p=>live(p).some(i=>w.need.includes(ckOf(i)))).length,own=w.userId===me();
     return `<div class="want"><div class="phead"><span class="ptitle">${esc(w.nick)}${verTag(w.ver)}</span><span class="price">${w.budget?`예산 ${eur(w.budget)}`:""}</span></div>
     <div class="meta">${mdw(w.arrive)} 도착${w.dorm?` · ${esc(w.dorm)}`:" · 기숙사 미정"}</div>
     <div class="tags">${w.need.map(k=>`<span class="tag">${esc((CHECK.find(c=>c.k===k)||{n:k}).n)}</span>`).join("")}</div>
     ${own?`<div class="why">내 구해요 글이에요 · 내 거래 > 내 글에서 지울 수 있어요</div>`:`<div class="acts"><button class="sbtn" data-offer="${esc(w.id)}">메시지 복사</button>${okChat(w.chat)?`<a class="sbtn dark" href="${esc(w.chat)}" target="_blank" rel="noopener">오픈채팅</a>`:""}</div>`}
-    ${offer&&!own?`<div class="why">이 학교 양도글 ${offer}개에 찾는 물건 있어요</div>`:""}</div>`}).join("");
+    ${offer&&!own?`<div class="why">이 학교 양도글 ${offer}개에 찾는 물건이 있어요</div>`:""}</div>`}).join("");
 }
 function renderKeepers(){
   if(Core.configured&&!D.cache[state.school]){$("keeperList").innerHTML=`<div class="loading">불러오는 중…</div>`;return}
@@ -598,13 +583,13 @@ function renderKeepers(){
     <div class="hand"><div class="line"><span class="d"><i class="dot"></i><b>${md(k.from)}</b></span><span class="track solid"><span>${days(k.from,k.to)+1}일 맡아요</span></span><span class="d"><i class="dot"></i><b>${md(k.to)}</b></span></div></div>
     <div class="tags">${k.cap?`<span class="tag">${esc(k.cap)}</span>`:""}${days(k.from,state.arrive)>=0&&days(state.arrive,k.to)>=0?`<span class="tag on">내 도착일까지 보관 가능</span>`:""}</div>
     ${k.note?`<span class="why">${esc(k.note)}</span>`:""}
-    ${k.userId===me()?`<div class="why">내가 올린 보관 글이에요</div>`:`<div class="acts"><button class="sbtn" data-kcopy="${esc(k.id)}">보관 부탁 메시지 복사</button>${okChat(k.chat)?`<a class="sbtn dark" href="${esc(k.chat)}" target="_blank" rel="noopener">오픈채팅</a>`:""}</div>`}</div>`).join("")
-    +`<div class="acts" style="margin-top:16px"><button class="sbtn" id="beKeeper">나도 짐 맡아 주기</button></div>`
-    :`<div class="empty"><b>아직 보관해 주는 사람이 없어요</b>1년 교환학생이나 현지 학생이면 용돈 벌어 보세요<div class="acts" style="margin-top:14px"><button class="sbtn" id="beKeeper">짐 맡아 주기 올리기</button></div></div>`;
+    ${k.userId===me()?`<div class="why">내가 올린 보관 글이에요</div>`:`<div class="acts"><button class="sbtn" data-kcopy="${esc(k.id)}">보관 요청 메시지 복사</button>${okChat(k.chat)?`<a class="sbtn dark" href="${esc(k.chat)}" target="_blank" rel="noopener">오픈채팅</a>`:""}</div>`}</div>`).join("")
+    +`<div class="acts" style="margin-top:16px"><button class="sbtn" id="beKeeper">보관 등록하기</button></div>`
+    :`<div class="empty"><b>아직 보관해 주는 사람이 없어요</b>학기 사이에 보관해 줄 수 있다면 등록해 보세요<div class="acts" style="margin-top:14px"><button class="sbtn" id="beKeeper">보관 등록하기</button></div></div>`;
 }
 function renderPickSchool(){
   const list=Core.schools.slice().sort((a,b)=>((D.counts[b.code]||{p:0}).p-(D.counts[a.code]||{p:0}).p)||a.name.localeCompare(b.name));
-  $("setup").innerHTML=`<div class="pickfirst"><b>어느 학교로 가세요?</b><p>학교별로 글이 따로 모여요. 학교는 나중에 바꿀 수 있어요.</p><div class="slist">${list.map(s=>{const c=D.counts[s.code]||{p:0,w:0};return `<button data-school="${esc(s.code)}">${esc(s.name)}<small>${esc(s.city)} · 양도 ${c.p} · 구해요 ${c.w}</small></button>`}).join("")}<button data-addschool="1">+ 목록에 없어요<small>학교 추가</small></button></div></div>`;
+  $("setup").innerHTML=`<div class="pickfirst"><b>어느 학교로 가세요?</b><p>나중에 바꿀 수 있어요.</p><div class="slist">${list.map(s=>{const c=D.counts[s.code]||{p:0,w:0};return `<button data-school="${esc(s.code)}">${esc(s.name)}<small>${esc(s.city)} · 양도 ${c.p} · 구해요 ${c.w}</small></button>`}).join("")}<button data-addschool="1">+ 목록에 없어요<small>학교 추가</small></button></div></div>`;
 }
 function renderBrowse(){
   $("schoolName").textContent=state.school?sname(state.school):"학교 고르기";
@@ -651,8 +636,8 @@ function methodsHTML(p){
   const g=days(p.leave,state.arrive),out=[],m=p.m;
   if(m.direct)out.push(["출국 전 직거래",g<=0?`<span class="ok">가능</span>`:`<span class="no">${md(p.leave)}까지 도착 필요</span>`]);
   if(m.friend)out.push([`친구 ${esc(m.friend.name)}에게 · ${md(m.friend.until)}까지`,days(state.arrive,m.friend.until)>=0?`<span class="ok">가능</span>`:`<span class="no">기간 지남</span>`]);
-  if(m.keeper){const k=keeperOf(m.keeper.id);if(k)out.push([`보관 ${esc(k.name)} · ${md(k.to)}까지 · ${esc(feeTxt(k.fee))}`,days(state.arrive,k.to)>=0?`<span class="ok">가능${g>0&&keeperCost(k,g)*share(p.split)>0?` · 내가 낼 돈 ${eur(keeperCost(k,g)*share(p.split))}`:""}</span>`:`<span class="no">기간 지남</span>`]);else out.push(["보관 부탁하기",`<span class="no">보관 정보 없음</span>`])}
-  if(m.locker){const c=Math.max(0,g)*Number(m.locker.fee||0);out.push([`${esc(m.locker.place||"보관함")} · 하루 ${eur(m.locker.fee||0)}`,g>0?`<span class="ok">${g}일 · 내가 낼 돈 ${eur(c*share(p.split))}</span>`:`<span class="no">바로 이어져요</span>`])}
+  if(m.keeper){const k=keeperOf(m.keeper.id);if(k)out.push([`보관 ${esc(k.name)} · ${md(k.to)}까지 · ${esc(feeTxt(k.fee))}`,days(state.arrive,k.to)>=0?`<span class="ok">가능${g>0&&keeperCost(k,g)*share(p.split)>0?` · 예상 비용 ${eur(keeperCost(k,g)*share(p.split))}`:""}</span>`:`<span class="no">기간 지남</span>`]);else out.push(["보관해 줄 학생에게 맡기기",`<span class="no">보관 정보 없음</span>`])}
+  if(m.locker){const c=Math.max(0,g)*Number(m.locker.fee||0);out.push([`${esc(m.locker.place||"보관함")} · 하루 ${eur(m.locker.fee||0)}`,g>0?`<span class="ok">${g}일 · 예상 비용 ${eur(c*share(p.split))}</span>`:`<span class="no">바로 전달 가능</span>`])}
   return out.map(([a,b])=>`<div class="m"><span>${a}</span>${b}</div>`).join("");
 }
 function openPost(id){
@@ -662,14 +647,14 @@ function openPost(id){
   const sp=savePct(p);
   const body=`<div class="meta">${[esc(p.dorm),md(p.posted)+"에 올림"].filter(Boolean).join(" · ")}${verTag(p.ver)}</div>
     <div class="big">${lineHTML(p,mt)}<div class="methods">${methodsHTML(p)}</div></div>
-    ${b!=null?`<button class="bundle" id="bBundle" aria-pressed="${cur.bundle}"><span><b>전부 한꺼번에</b><small>개별 합계 ${eur(sum(p))}${sp>0?` · 새 거 사면 ${eur(newSum(p))}`:""}</small></span><span class="price acc">${eur(b)}</span></button>`:""}
+    ${b!=null?`<button class="bundle" id="bBundle" aria-pressed="${cur.bundle}"><span><b>전체 묶음</b><small>개별 합계 ${eur(sum(p))}${sp>0?` · 새 제품 ${eur(newSum(p))}`:""}</small></span><span class="price acc">${eur(b)}</span></button>`:""}
     <div class="sec">${b!=null?"또는 골라서":"물건 고르기"}</div>
-    <div id="itemList">${p.items.map((i,ix)=>{const wc=wantCount(p,i);return `<label class="it${i.sold?" sold":""}"><input type="checkbox" data-ix="${ix}"${i.sold||mine?" disabled":""}><span class="th">${thumbImg(i)}</span><span><span class="nm">${esc(i.n)}</span><br><span class="cd">${i.sold?"판매됨":`${CATN[i.c]||""}${i.s?` · ${esc(i.s)}`:""} · 새 거 ${eur(newP(i))}${wc?` · 찾는 사람 ${wc}명`:""}`}</span></span><span class="price">${Number(i.p)===0?"나눔":eur(i.p)}</span></label>`}).join("")}</div>
+    <div id="itemList">${p.items.map((i,ix)=>{const wc=wantCount(p,i);return `<label class="it${i.sold?" sold":""}"><input type="checkbox" data-ix="${ix}"${i.sold||mine?" disabled":""}><span class="th">${thumbImg(i)}</span><span><span class="nm">${esc(i.n)}</span><br><span class="cd">${i.sold?"판매됨":`${CATN[i.c]||""}${i.s?` · ${esc(i.s)}`:""} · 새 제품 ${eur(newP(i))}${wc?` · 찾는 사람 ${wc}명`:""}`}</span></span><span class="price">${Number(i.p)===0?"나눔":eur(i.p)}</span></label>`}).join("")}</div>
     ${p.note?`<div class="sec">판매자 한마디</div><div class="note">${esc(p.note)}</div>`:""}
-    ${(p.m.locker||p.m.keeper)?`<div class="sec">전달 메모</div><div class="note">${p.ready?"판매자가 보관 위치랑 사진 남겨 뒀어요. 입금 확인되면 내 거래에서 위치랑 비번이 보여요.":"판매자가 맡긴 뒤 위치·비밀번호를 남기면, 송금 확인 후 내 거래에서 열려요."}</div>`:""}
+    ${(p.m.locker||p.m.keeper)?`<div class="sec">전달 메모</div><div class="note">${p.ready?"송금이 확인되면 보관 위치와 비밀번호가 내 거래에 표시돼요.":"송금이 확인되면 보관 위치와 비밀번호가 내 거래에 표시돼요."}</div>`:""}
     <div class="sec">송금</div><div class="note">${esc(p.pay||"대화에서 정해요")} · 송금은 앱 밖에서 직접 해요</div>
     <div class="acts" style="margin-top:16px"><button class="sbtn" data-share="${esc(p.id)}">링크 복사</button>${p.chat?`<a class="sbtn" href="${esc(p.chat)}" target="_blank" rel="noopener">오픈채팅</a>`:""}${mine?"":`<button class="sbtn" data-report="${esc(p.id)}">신고</button>`}</div>`;
-  openSheet(`${p.seller}의 양도글`,body,mine?`<button class="btn ghost" id="goMine">내 거래에서 관리하기</button>`:`<div class="tot"><small id="totL">한꺼번에</small><b id="totV"></b></div><button class="btn acc" id="reqBtn">예약 요청</button>`);
+  openSheet(`${p.seller}의 양도글`,body,mine?`<button class="btn ghost" id="goMine">내 거래에서 관리하기</button>`:`<div class="tot"><small id="totL">묶음</small><b id="totV"></b></div><button class="btn acc" id="reqBtn">예약 요청</button>`);
   if(!mine)updTotal();
 }
 function updTotal(){
@@ -677,7 +662,7 @@ function updTotal(){
   if($("bBundle"))$("bBundle").setAttribute("aria-pressed",cur.bundle);
   document.querySelectorAll("#itemList input").forEach(c=>c.checked=!cur.bundle&&cur.sel.has(+c.dataset.ix));
   const v=cur.bundle?bundleOf(p):sel.reduce((a,ix)=>a+Number(p.items[ix].p),0);
-  $("totL").textContent=cur.mt.k==="none"?"도착일이 안 맞아요":cur.bundle?"한꺼번에":sel.length?`${sel.length}개 선택`:"물건을 골라 주세요";
+  $("totL").textContent=cur.mt.k==="none"?"도착일이 안 맞아요":cur.bundle?"묶음":sel.length?`${sel.length}개 선택`:"물건을 골라 주세요";
   $("totV").textContent=eur(v||0);$("reqBtn").disabled=(!cur.bundle&&!sel.length)||cur.mt.k==="none";
 }
 function howText(p,mt){return mt.k==="direct"?`${md(state.arrive)}~${md(p.leave)} 사이에 직접 만나서`:mt.k==="friend"?`친구 ${p.m.friend.name}에게 받기`:mt.k==="keeper"?`보관 ${(keeperOf(p.m.keeper.id)||{name:""}).name}에게 받기`:mt.k==="locker"?`보관함으로 (${mt.badge.replace("보관함 ","")})`:""}
@@ -686,11 +671,11 @@ async function openRequestForm(){
   if(!(await Core.requireLogin("예약 요청을 보내려면 로그인해 주세요")))return;
   if(p.sellerId===me())return toast("내 글에는 요청할 수 없어요");
   const total=isB?bundleOf(p):ixs.reduce((a,ix)=>a+Number(p.items[ix].p),0);
-  const what=isB?`전부 한꺼번에 (${live(p).length}가지)`:ixs.map(ix=>p.items[ix].n).join(", ");
+  const what=isB?`전체 묶음 (${live(p).length}가지)`:ixs.map(ix=>p.items[ix].n).join(", ");
   const req={p,ixs,isB,how:howText(p,mt)};
   openSheet("예약 요청",`<dl class="sum"><dt>판매자</dt><dd>${esc(p.seller)}</dd><dt>물건</dt><dd>${esc(what)}</dd><dt>금액</dt><dd>${eur(total)}</dd><dt>내 도착</dt><dd>${mdw(state.arrive)}</dd><dt>받는 방법</dt><dd>${esc(req.how)}</dd><dt>송금</dt><dd>${esc(p.pay||"대화에서 정해요")}</dd></dl>
     <label class="flabel" for="rMsg">판매자에게 한마디</label><textarea class="in" id="rMsg" maxlength="1000">안녕하세요! ${md(state.arrive)} 도착 예정이에요. 양도글 보고 요청드려요.</textarea>
-    <p class="lead" style="margin:12px 0 0;font-size:13px">판매자가 보고 채팅으로 답해요. 돈은 따로 보내고, 판매자가 입금 확인하면 예약 끝.</p><div class="err" id="rErr" role="alert"></div>`,
+    <p class="lead" style="margin:12px 0 0;font-size:13px">판매자가 송금을 확인하면 예약이 확정돼요.</p><div class="err" id="rErr" role="alert"></div>`,
     `<button class="btn acc" id="rSend">요청 보내기</button>`,false);
   openRequestForm.req=req;
 }
@@ -701,7 +686,7 @@ async function sendRequest(btn){
   if(error){$("rErr").textContent=Core.msg(error);if(/ITEM_SOLD/.test(error.message))fetchSchool(state.school,true).then(renderBrowse);return}
   state.cart=state.cart.filter(c=>c.p!==p.id);save();
   await loadMine();
-  openSheet("요청을 보냈어요",`<div class="done"><div class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><b style="font-size:18px">${esc(p.seller)}님에게 요청했어요</b><p class="lead" style="margin:6px 0 0">답 오면 내 거래에 떠요.<br>송금은 판매자와 대화로 확인한 뒤 해 주세요.</p></div>`,
+  openSheet("요청을 보냈어요",`<div class="done"><div class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><b style="font-size:18px">${esc(p.seller)}님에게 요청했어요</b><p class="lead" style="margin:6px 0 0">답장은 내 거래에서 확인할 수 있어요.<br>송금은 판매자와 대화로 확인한 뒤 해 주세요.</p></div>`,
     `<button class="btn ghost" id="toMine">내 거래 보기</button><button class="btn" data-thread="${esc(data)}">대화 열기</button>`,true);
 }
 
@@ -711,31 +696,31 @@ function offersFor(k){
 }
 const inCart=(pid,ix)=>state.cart.some(c=>c.p===pid&&c.ix===ix);
 function renderCheck(){
-  $("ckLead").textContent=`${sname(state.school)} · ${md(state.arrive)} 도착 기준. 한국에서 챙겨 갈 건 체크하고, 여기서 살 건 양도글에서 담아요.`;
+  $("ckLead").textContent=`${sname(state.school)} · ${md(state.arrive)} 도착`;
   const done=CHECK.filter(c=>state.check[c.k]==="have"||(state.check[c.k]==="buy"&&state.cart.some(x=>{const p=postById(x.p);return p&&p.items[x.ix]&&ckOf(p.items[x.ix])===c.k}))).length;
   $("ckProg").style.width=`${done/CHECK.length*100}%`;$("ckCount").textContent=`${CHECK.length}개 중 ${done}개 준비됨`;
   $("ckList").innerHTML=CHECK.map(c=>{
     const st=state.check[c.k],os=offersFor(c.k),ok=os.filter(o=>o.mt.k!=="none"),min=ok.length?Math.min(...ok.map(o=>Number(o.i.p))):null;
     return `<div class="ck${st==="have"?" have":""}"><div class="ckh"><div><span class="nm">${esc(c.n)}</span>${c.nt?`<span class="nt">${esc(c.nt)}</span>`:""}<span class="av">${ok.length?`받을 수 있는 양도 ${ok.length}개 · 최저 ${min===0?"나눔":eur(min)}`:os.length?`양도 ${os.length}개 (도착일이 안 맞아요)`:"아직 양도글이 없어요"}</span></div>
       <div class="ckb"><button data-ck="${c.k}" data-st="have" aria-pressed="${st==="have"}">있어요</button><button data-ck="${c.k}" data-st="buy" aria-pressed="${st==="buy"}">구할래요</button></div></div>
-      ${st==="buy"?(os.length?`<div class="offers">${os.map(o=>`<div class="of"><span>${esc(o.i.n)}<small>${esc(o.p.seller)} · ${esc(o.mt.badge)}</small></span><span class="price">${Number(o.i.p)===0?"나눔":eur(o.i.p)}</span><button data-add="${esc(o.p.id)}" data-ix="${o.ix}" aria-pressed="${inCart(o.p.id,o.ix)}"${o.mt.k==="none"?" disabled":""}>${inCart(o.p.id,o.ix)?"담김":"담기"}</button></div>`).join("")}</div>`:`<div class="offers"><div class="of"><span>양도글이 없어요<small>구해요 글을 올려 두면 떠나는 사람이 보고 연락해요</small></span><span></span><button data-gowant="1">구해요 쓰기</button></div></div>`):""}</div>`}).join("");
+      ${st==="buy"?(os.length?`<div class="offers">${os.map(o=>`<div class="of"><span>${esc(o.i.n)}<small>${esc(o.p.seller)} · ${esc(o.mt.badge)}</small></span><span class="price">${Number(o.i.p)===0?"나눔":eur(o.i.p)}</span><button data-add="${esc(o.p.id)}" data-ix="${o.ix}" aria-pressed="${inCart(o.p.id,o.ix)}"${o.mt.k==="none"?" disabled":""}>${inCart(o.p.id,o.ix)?"담김":"담기"}</button></div>`).join("")}</div>`:`<div class="offers"><div class="of"><span>양도글이 없어요<small>구해요 글을 올리면 판매자가 연락할 수 있어요</small></span><span></span><button data-gowant="1">구해요 쓰기</button></div></div>`):""}</div>`}).join("");
   renderCart();
 }
 function cartGroups(){const g=new Map();state.cart.forEach(c=>{const p=postById(c.p);if(!p||!p.items[c.ix]||p.items[c.ix].sold)return;if(!g.has(p.id))g.set(p.id,{p,ixs:[]});g.get(p.id).ixs.push(c.ix)});return [...g.values()]}
 function renderCart(){
   const gs=cartGroups(),n=gs.reduce((a,g)=>a+g.ixs.length,0),tot=gs.reduce((a,g)=>a+g.ixs.reduce((s,ix)=>s+Number(g.p.items[ix].p),0),0),nw=gs.reduce((a,g)=>a+g.ixs.reduce((s,ix)=>s+newP(g.p.items[ix]),0),0);
-  $("cartbar").hidden=!(state.view==="check"&&n);$("cartMain").textContent=`${n}개 · ${eur(tot)}`;$("cartSub").textContent=`판매자 ${gs.length}명 · 새 거 사면 ${eur(nw)}`;
+  $("cartbar").hidden=!(state.view==="check"&&n);$("cartMain").textContent=`${n}개 · ${eur(tot)}`;$("cartSub").textContent=`판매자 ${gs.length}명 · 새 제품 ${eur(nw)}`;
   $("cartN").hidden=!n;$("cartN").textContent=n;
 }
 async function openCart(){
   const gs=cartGroups();if(!gs.length)return;
   if(!(await Core.requireLogin("요청을 보내려면 로그인해 주세요")))return;
-  const ok=await confirmSheet("판매자별로 요청하기",`판매자 ${gs.length}명한테 따로따로 요청이 가요. 답 오면 내 거래에 떠요.`,`요청 ${gs.length}개 보내기`);
+  const ok=await confirmSheet("판매자별로 요청하기",`판매자 ${gs.length}명에게 각각 요청을 보내요.`,`요청 ${gs.length}개 보내기`);
   if(!ok)return;
   const out=[];
   for(const g of gs){
     const mt=match(g.p,state.arrive);
-    const {error}=await sb.rpc("baton_request_create",{p_post:g.p.id,p_items:g.ixs,p_bundle:false,p_arrive:state.arrive,p_how:howText(g.p,mt),p_message:`안녕하세요! 입주 체크리스트 보고 요청드려요. ${md(state.arrive)} 도착 예정이에요.`});
+    const {error}=await sb.rpc("baton_request_create",{p_post:g.p.id,p_items:g.ixs,p_bundle:false,p_arrive:state.arrive,p_how:howText(g.p,mt),p_message:`안녕하세요! 입주 준비물 보고 요청드려요. ${md(state.arrive)} 도착 예정이에요.`});
     out.push({g,error});
     if(!error)state.cart=state.cart.filter(c=>c.p!==g.p.id);
   }
@@ -779,12 +764,12 @@ function handHTML(h,photo){
   if(!h)return `<div class="note" style="margin-top:12px">판매자가 아직 보관 위치를 남기지 않았어요. 대화로 물어봐 주세요.</div>`;
   return `<div class="rec"><div class="ph" data-hph="${esc(h.post_id)}">${LOCK_IMG(photo)}</div><dl>${h.place?`<dt>위치</dt><dd>${esc(h.place)}</dd>`:""}${h.locker_no?`<dt>번호</dt><dd>${esc(h.locker_no)}</dd>`:""}${h.pin?`<dt>비밀번호</dt><dd>${esc(h.pin)}</dd>`:""}</dl></div>`;
 }
-function reqTitle(r){return r.is_bundle?`전부 한꺼번에 (${r.item_names.length}가지)`:r.item_names.join(", ")}
+function reqTitle(r){return r.is_bundle?`전체 묶음 (${r.item_names.length}가지)`:r.item_names.join(", ")}
 function renderMine(){
   document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===state.seg));
   const L=$("mineList");
   if(!Core.configured){L.innerHTML=`<div class="empty"><b>서버가 아직 연결되지 않았어요</b>배포 가이드를 따라 연결해 주세요</div>`;return}
-  if(!me()){L.innerHTML=`<div class="empty"><b>로그인하면 내 거래가 보여요</b>비번 없이 이메일 코드로 로그인<div class="acts" style="margin-top:14px"><button class="sbtn dark" id="loginBtn">로그인</button></div></div>`;return}
+  if(!me()){L.innerHTML=`<div class="empty"><b>로그인하면 내 거래가 보여요</b>이메일로 로그인<div class="acts" style="margin-top:14px"><button class="sbtn dark" id="loginBtn">로그인</button></div></div>`;return}
   if(!D.mineLoaded){L.innerHTML=`<div class="loading">불러오는 중…</div>`;return}
   if(state.seg==="sent"){
     L.innerHTML=D.sent.length?D.sent.map(r=>{const p=r.post||{},s=r.status;
@@ -792,7 +777,7 @@ function renderMine(){
       ${stepsHTML(s)}${s>=2&&p.methods&&(p.methods.locker||p.methods.keeper)?handHTML(D.hand[r.post_id],null):""}
       <div class="acts"><button class="sbtn${unread(r)?" dark":""}" data-thread="${esc(r.id)}">대화</button>${s===0?`<button class="sbtn dark" data-st="${esc(r.id)}" data-to="1">송금했어요</button>`:""}${s===2?`<button class="sbtn dark" data-st="${esc(r.id)}" data-to="3">받았어요</button>`:""}${s===0||s===1?`<button class="sbtn" data-st="${esc(r.id)}" data-to="-1">요청 취소</button>`:""}</div>
       ${s===1?`<div class="why">판매자가 송금을 확인하면 ${p.methods&&(p.methods.locker||p.methods.keeper)?"보관 위치와 비밀번호가 열려요":"예약이 확정돼요"}</div>`:""}</div>`}).join("")
-      :`<div class="empty"><b>아직 보낸 요청이 없어요</b>둘러보다가 마음에 드는 거 있으면 요청해 보세요</div>`;
+      :`<div class="empty"><b>아직 보낸 요청이 없어요</b>둘러보기에서 필요한 물건을 찾아보세요</div>`;
   }else if(state.seg==="recv"){
     L.innerHTML=D.recv.length?D.recv.map(r=>{const s=r.status;
       return `<div class="card"><div class="phead"><span class="ptitle">${esc(r.buyer?r.buyer.nickname:"")}${r.buyer&&r.buyer.school_verified?`<span class="ver">학교 인증</span>`:""}${unread(r)?`<span class="newb">${actLabel(r)}</span>`:""}</span><span class="price">${eur(r.total)}</span></div><div class="meta">${esc(reqTitle(r))}</div><div class="meta">${mdw(r.arrive)} 도착${r.how?` · ${esc(r.how)}`:""}</div>
@@ -804,14 +789,14 @@ function renderMine(){
     const posts=D.myPosts.map(p=>{
       const d=days(TODAY,p.leave),left=live(p).length,hot=d<=7&&d>=0&&left>0&&p.status==="open",h=D.hand[p.id]||{},has=p.m.locker||p.m.keeper;
       return `<div class="card${p.status==="closed"?" closed":""}"><div class="phead"><span class="ptitle">${left}가지 남음<span class="dday${hot?" hot":""}">${d>=0?`D-${d}`:"출국 지남"}</span>${p.status==="closed"?`<span class="stat">내림</span>`:""}</span>${priceTag(p)}</div><div class="meta">${esc(sname(p.school))} · ${mdw(p.leave)} 출국</div>
-      ${hot?`<div class="alert">출국 ${d}일 남았어요. 아직 안 팔린 물건 ${left}개 있어요.</div>`:""}
+      ${hot?`<div class="alert">출국 ${d}일 전 · 남은 물건 ${left}개</div>`:""}
       <div class="mitems">${p.items.map((i,ix)=>`<div class="mi${i.sold?" sold":""}"><span class="nm">${esc(i.n)}</span><span class="price">${Number(i.p)===0?"나눔":eur(i.p)}</span><button data-sold="${esc(p.id)}" data-ix="${ix}" aria-pressed="${!!i.sold}">${i.sold?"판매됨":"판매 표시"}</button></div>`).join("")}</div>
       ${p.status==="open"&&left?`<div class="acts"><button class="sbtn" data-cut="${esc(p.id)}">남은 물건 10% 내리기</button><button class="sbtn" data-free="${esc(p.id)}">남은 물건 나눔으로</button></div>`:""}
       ${has?`<div class="sec">전달 메모 <span class="hint">송금 확인된 구매자에게만 보여요</span></div>${h.post_id?handHTML(h,null):""}<div class="hedit"><div class="row2"><input class="in" id="hp-${esc(p.id)}" maxlength="80" placeholder="위치 (예: 역 셀프스토리지 2층)" value="${esc(h.place||"")}" aria-label="보관 위치"><input class="in" id="hn-${esc(p.id)}" maxlength="40" placeholder="칸 번호" value="${esc(h.locker_no||"")}" aria-label="보관함 번호"></div><div class="row2"><input class="in" id="hk-${esc(p.id)}" maxlength="40" placeholder="비밀번호" value="${esc(h.pin||"")}" aria-label="보관함 비밀번호"><label class="file">${h.photo?"사진 바꾸기":"사진 올리기"}<input type="file" accept="image/*" data-hfile="${esc(p.id)}"></label></div><button class="sbtn dark" data-hsave="${esc(p.id)}">메모 저장</button></div>`:""}
       <div class="acts"><button class="sbtn" data-open="${esc(p.id)}">미리보기</button><button class="sbtn" data-edit="${esc(p.id)}">수정</button>${p.status==="open"?`<button class="sbtn" data-close="${esc(p.id)}">글 내리기</button>`:`<button class="sbtn" data-reopen="${esc(p.id)}">다시 올리기</button>`}</div></div>`}).join("");
     const wants=D.myWants.map(w=>`<div class="card"><div class="phead"><span class="ptitle">구해요 · ${mdw(w.arrive)} 도착</span><span class="price">${w.budget?eur(w.budget):""}</span></div><div class="tags">${w.need.map(k=>`<span class="tag">${esc((CHECK.find(c=>c.k===k)||{n:k}).n)}</span>`).join("")}</div><div class="acts"><button class="sbtn" data-wdel="${esc(w.id)}">구해요 글 지우기</button></div></div>`).join("");
     const keeps=D.myKeepers.map(k=>`<div class="card"><div class="phead"><span class="ptitle">보관 · ${md(k.from)}~${md(k.to)}</span><span class="price">${esc(feeTxt(k.fee))}</span></div><div class="meta">${esc(sname(k.school))}${k.area?` · ${esc(k.area)}`:""}</div><div class="acts"><button class="sbtn" data-kdel="${esc(k.id)}">보관 글 지우기</button></div></div>`).join("");
-    L.innerHTML=(posts||wants||keeps)?`${posts?`<div class="subh">양도글</div>${posts}`:""}${wants?`<div class="subh">구해요</div>${wants}`:""}${keeps?`<div class="subh">짐 보관</div>${keeps}`:""}`:`<div class="empty"><b>올린 글이 없어요</b>귀국 전에 팔 물건 올려 보세요</div>`;
+    L.innerHTML=(posts||wants||keeps)?`${posts?`<div class="subh">양도글</div>${posts}`:""}${wants?`<div class="subh">구해요</div>${wants}`:""}${keeps?`<div class="subh">보관</div>${keeps}`:""}`:`<div class="empty"><b>올린 글이 없어요</b>판매할 물건을 올려 보세요</div>`;
   }
   loadHandPhotos();
   if(state.seg!=="mine"){const seen=(state.seg==="sent"?D.sent:D.recv).filter(r=>unread(r)&&r.last_kind!=="msg");
@@ -823,7 +808,7 @@ async function loadHandPhotos(){
 }
 async function setStatus(id,to){
   const r=[...D.sent,...D.recv].find(x=>x.id===id);if(!r)return;
-  const T={1:["송금했다고 알릴까요?","판매자한테 보냈다고 알려요. 판매자가 확인하면 예약 확정.","송금했어요"],2:["송금을 확인했나요?",`송금을 받은 게 맞으면 확인해 주세요. ${esc(reqTitle(r))}이(가) 판매됨으로 바뀌고${r.post&&r.post.methods&&(r.post.methods.locker||r.post.methods.keeper)?" 구매자에게 보관함 비밀번호가 열려요":""}. 되돌릴 수 없어요.`,"송금 확인"],3:["물건 넘겼어요?","물건 받았으면 완료 눌러 주세요.","전달 완료"],[-1]:[r.buyer_id===me()?"요청을 취소할까요?":"요청을 거절할까요?","상대에게 바로 표시돼요.",r.buyer_id===me()?"요청 취소":"거절"]}[to];
+  const T={1:["송금했다고 알릴까요?","판매자가 확인하면 예약이 확정돼요.","송금했어요"],2:["송금을 확인했나요?",`송금을 받은 게 맞으면 확인해 주세요. ${esc(reqTitle(r))}이(가) 판매됨으로 바뀌고${r.post&&r.post.methods&&(r.post.methods.locker||r.post.methods.keeper)?" 구매자에게 보관함 비밀번호가 열려요":""}. 되돌릴 수 없어요.`,"송금 확인"],3:["전달을 완료할까요?","물건을 주고받은 뒤 눌러 주세요.","전달 완료"],[-1]:[r.buyer_id===me()?"요청을 취소할까요?":"요청을 거절할까요?","상대에게 바로 표시돼요.",r.buyer_id===me()?"요청 취소":"거절"]}[to];
   if(!(await confirmSheet(T[0],T[1],T[2],to===-1||to===2)))return;
   const {error}=await sb.rpc("baton_request_status",{p_req:id,p_to:to});
   closeSheet();
@@ -851,7 +836,7 @@ async function pullThread(id){
   const el=$("thr");if(!el||error)return;
   const atEnd=$("sBody").scrollHeight-$("sBody").scrollTop-$("sBody").clientHeight<60;
   const n=data.length;if(thread.n===n)return;thread.n=n;
-  el.innerHTML=n?data.map(m=>`<div class="bub${m.sender_id===me()?" me":""}">${esc(m.body)}<small>${hm(m.created_at)}</small></div>`).join(""):`<div class="loading" style="padding:20px 0">아직 대화가 없어요. 먼저 말 걸어 보세요</div>`;
+  el.innerHTML=n?data.map(m=>`<div class="bub${m.sender_id===me()?" me":""}">${esc(m.body)}<small>${hm(m.created_at)}</small></div>`).join(""):`<div class="loading" style="padding:20px 0">아직 메시지가 없어요</div>`;
   if(atEnd||!thread.scrolled){$("sBody").scrollTop=$("sBody").scrollHeight;thread.scrolled=true}
 }
 async function sendMsg(){
@@ -869,15 +854,15 @@ function renderItems(){
     <div class="wide"><select class="in" data-k="c" data-ix="${ix}" aria-label="카테고리">${Object.entries(CATN).map(([k,n])=>`<option value="${k}"${it.c===k?" selected":""}>${n}</option>`).join("")}</select><select class="in" data-k="s" data-ix="${ix}" aria-label="상태">${["새것 같음","사용감 적음","사용감 있음","세탁 완료"].map(s=>`<option${it.s===s?" selected":""}>${s}</option>`).join("")}</select><label class="file">${it.img?`<img alt="" src="${esc(it.img)}">바꾸기`:"사진"}<input type="file" accept="image/*" data-img="${ix}"></label></div></div>`).join("");
   updSum();
 }
-function updSum(){const its=fitems.filter(i=>i.n.trim()&&i.p!=="");const s=its.reduce((a,i)=>a+Number(i.p||0),0),n=its.reduce((a,i)=>a+newP(i),0);$("sumHint").textContent=its.length?`개별 합계 ${eur(s)} · 새 거 사면 ${eur(n)}`:""}
+function updSum(){const its=fitems.filter(i=>i.n.trim()&&i.p!=="");const s=its.reduce((a,i)=>a+Number(i.p||0),0),n=its.reduce((a,i)=>a+newP(i),0);$("sumHint").textContent=its.length?`개별 합계 ${eur(s)} · 새 제품 ${eur(n)}`:""}
 async function renderDist(){
   const sc=$("fSchool").value,lv=$("fLeave").value;
-  if(!sc){$("fDist").innerHTML="학교 고르면 다음 학기 사람들이 언제 오는지 보여요.";return}
+  if(!sc){$("fDist").innerHTML="학교를 선택하면 다음 학기 도착 일정을 볼 수 있어요.";return}
   let c=D.cache[sc];if(!c&&Core.configured){$("fDist").textContent="불러오는 중…";try{c=await fetchSchool(sc)}catch(e){c=null}}
   const ws=c?c.wants:[];
   if(!ws.length||!lv){$("fDist").innerHTML=`<b>${esc(sname(sc))}</b>에 아직 구해요 글이 없어요. 학기 시작 2~4주 전에 도착하는 사람이 많아요.`;renderKeeperSelect();return}
   const before=ws.filter(w=>days(w.arrive,lv)>=0).length,after=ws.length-before;
-  $("fDist").innerHTML=`<b>다음 학기 도착 ${ws.length}명 중 ${before}명</b>은 출국일 전, <b>${after}명</b>은 출국 뒤에 와요.${after>before?" 친구나 다른 학생한테 맡기면 늦게 오는 사람도 받을 수 있어요.":" 직거래 가능한 일정이에요."}<div style="margin-top:10px">${histHTML(ws,lv)}</div><div class="hleg"><span>출국 전 도착</span><span class="a">출국 뒤 도착</span></div>`;
+  $("fDist").innerHTML=`<b>다음 학기 도착 ${ws.length}명 중 ${before}명</b>은 출국일 전, <b>${after}명</b>은 출국 뒤에 와요.${after>before?" 친구나 보관 학생에게 맡기면 출국 후 도착하는 학생도 받을 수 있어요.":" 직거래 가능한 일정이에요."}<div style="margin-top:10px">${histHTML(ws,lv)}</div><div class="hleg"><span>출국 전 도착</span><span class="a">출국 뒤 도착</span></div>`;
   renderKeeperSelect();
 }
 function renderKeeperSelect(){
@@ -959,13 +944,13 @@ async function submitWant(e){
 async function submitKeep(e){
   e.preventDefault();const chat=$("kChat").value.trim(),f=$("kFrom").value,t=$("kTo").value;
   const bad=[err("ekSchool",!$("kSchool").value),err("ekDate",!f||!t||days(f,t)<0),err("ekChat",!okChat(chat))].some(Boolean);if(bad)return jump($("kform"));
-  if(!(await Core.requireLogin("로그인해야 올릴 수 있어요")))return;
+  if(!(await Core.requireLogin("보관 등록은 로그인 후 할 수 있어요")))return;
   const ft=$("kFeeT").value;
   const row={school:$("kSchool").value,kind:$("kKind").value,area:$("kArea").value.trim(),from_date:f,to_date:t,capacity:$("kCap").value.trim(),fee_type:ft,fee:ft==="free"?0:Number($("kFeeV").value)||0,note:$("kNote").value.trim(),chat_url:chat};
   const {error}=await sb.from("baton_keepers").insert(row);
   if(error){$("ekSubmit").textContent=Core.msg(error);return}
   state.school=row.school;state.bview="keepers";save();$("kform").reset();
-  await Promise.all([fetchSchool(row.school,true),loadMine()]);show("browse");toast("보관 글 올렸어요");
+  await Promise.all([fetchSchool(row.school,true),loadMine()]);show("browse");toast("보관 등록을 완료했어요");
 }
 
 /* ---------- 화면 전환 ---------- */
@@ -993,18 +978,18 @@ $("sort").addEventListener("change",e=>{state.sort=e.target.value;renderPosts()}
 $("setup").addEventListener("click",e=>{if(e.target.closest("#retry"))return loadBrowse(true);const s=e.target.closest("[data-school]");if(s)return setSchool(s.dataset.school);if(e.target.closest("[data-addschool]"))Core.openAddSchool(code=>setSchool(code))});
 $("feed").addEventListener("click",e=>{const b=e.target.closest(".post");if(b)openPost(b.dataset.id)});
 $("feed").addEventListener("keydown",e=>{const b=e.target.closest(".post");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openPost(b.dataset.id)}});
-$("wantList").addEventListener("click",e=>{const b=e.target.closest("[data-offer]");if(!b)return;const w=allWants().find(x=>x.id===b.dataset.offer);const names=w.need.map(k=>(CHECK.find(c=>c.k===k)||{n:k}).n).join(", ");copy(`[바통] 안녕하세요, ${w.nick}님! 구해요 글 보고 연락드려요.\n· 제가 가진 물건: ${names} 중 일부\n· 바통에 올려 둘 테니 한번 보세요!\n· ${md(w.arrive)} 도착이시면 인계 날짜 맞춰 봐요.`,"메시지 복사했어요")});
+$("wantList").addEventListener("click",e=>{const b=e.target.closest("[data-offer]");if(!b)return;const w=allWants().find(x=>x.id===b.dataset.offer);const names=w.need.map(k=>(CHECK.find(c=>c.k===k)||{n:k}).n).join(", ");copy(`[바통] 안녕하세요, ${w.nick}님! 구해요 글 보고 연락드려요.\n· 제가 가진 물건: ${names} 중 일부\n· 바통에 올려 둘게요.\n· ${md(w.arrive)} 도착이시면 전달 날짜 맞춰 봐요.`,"메시지를 복사했어요")});
 $("keeperList").addEventListener("click",e=>{
   if(e.target.closest("#beKeeper")){state.form="keep";show("post");return}
   const b=e.target.closest("[data-kcopy]");if(!b)return;const k=keeperOf(b.dataset.kcopy);
-  copy(`[바통] 안녕하세요, ${k.name}님! 보관 부탁드리고 싶어요.\n· 맡길 날: 제 출국일 전후\n· 찾아갈 사람: 다음 학기 교환학생 (도착 예정 ${md(state.arrive)})\n· 짐: 박스 1~2개\n· 보관비: ${feeTxt(k.fee)}로 알고 있어요.`,"보관 부탁 메시지 복사했어요");
+  copy(`[바통] 안녕하세요, ${k.name}님! 보관 부탁드리고 싶어요.\n· 맡길 날: 제 출국일 전후\n· 찾아갈 사람: 다음 학기 교환학생 (도착 예정 ${md(state.arrive)})\n· 짐: 박스 1~2개\n· 보관비: ${feeTxt(k.fee)}로 알고 있어요.`,"메시지를 복사했어요");
 });
 $("schoolBtn").addEventListener("click",()=>Core.configured?openSchools():toast("서버를 먼저 연결해 주세요"));
 $("sBody").addEventListener("click",e=>{
   const s=e.target.closest("[data-school]");if(s){setSchool(s.dataset.school);return}
   if(e.target.closest("[data-addschool]")){Core.openAddSchool(code=>setSchool(code));return}
   if(e.target.closest("#bBundle")){cur.bundle=true;cur.sel.clear();updTotal();return}
-  const sh=e.target.closest("[data-share]");if(sh){copy(`${location.origin}${location.pathname}?post=${sh.dataset.share}`,"링크 복사했어요");return}
+  const sh=e.target.closest("[data-share]");if(sh){copy(`${location.origin}${location.pathname}?post=${sh.dataset.share}`,"링크를 복사했어요");return}
   const rp=e.target.closest("[data-report]");if(rp){Core.report("baton_post",rp.dataset.report);return}
 });
 $("sBody").addEventListener("change",e=>{const c=e.target.closest("#itemList input");if(!c)return;const ix=+c.dataset.ix;if(cur.bundle){cur.bundle=false;cur.sel.clear()}c.checked?cur.sel.add(ix):cur.sel.delete(ix);updTotal()});
@@ -1050,7 +1035,7 @@ $("mineList").addEventListener("click",async e=>{
   if(d.kdel){if(!(await confirmSheet("보관 글을 지울까요?","이 사람을 고른 양도글에서도 보관 정보가 사라져요.","지우기",true)))return;closeSheet();const {error}=await sb.from("baton_keepers").delete().eq("id",d.kdel);if(error)return fail(error);await loadMine();renderMine();return toast("지웠어요")}
   if(d.hsave){const id=d.hsave,h=D.hand[id]||{};b.disabled=true;
     const {error}=await sb.from("baton_handover").upsert({post_id:id,seller_id:me(),place:$("hp-"+id).value.trim(),locker_no:$("hn-"+id).value.trim(),pin:$("hk-"+id).value.trim(),photo:h.photo||null});
-    b.disabled=false;if(error)return fail(error);await loadMine();renderMine();return toast("메모 저장했어요")}
+    b.disabled=false;if(error)return fail(error);await loadMine();renderMine();return toast("저장했어요")}
 });
 $("mineList").addEventListener("change",async e=>{
   const t=e.target;if(!t.dataset.hfile||!t.files[0])return;
