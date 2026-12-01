@@ -11,7 +11,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday utility: calm, exact, nothing to decode
    IDEA a shared trip calendar: every post sits on the same date line as my own trip, city by city
@@ -19,7 +19,7 @@
    COLOUR white ground, near-black ink, warm greys, one sky blue only for overlap, matches and the join action
    TYPE Inter for figures + Noto Sans KR, four sizes
    LAYOUT one 480px column; four tabs (find, recruit, settle, saved); detail, filters, profile and alerts open as sheets */
-:root{color-scheme:light dark;--bg:light-dark(#f7faff,#0e121b);--ink:light-dark(#141414,#f1f1ef);--ink2:light-dark(#5e6065,#a5a7ac);--ink3:light-dark(#9b9da2,#6d6f74);--line:light-dark(#e1e9f7,#1f2738);--soft:light-dark(#eaf1ff,#161d2c);--soft2:light-dark(#dbe6ff,#1e2840);--acc:light-dark(#1f5eff,#6f91ff);--accSoft:light-dark(#e8efff,#18223d);--warn:light-dark(#c2410c,#fb923c);--brand:light-dark(#2563eb,#6b93ff);--onbrand:light-dark(#fff,#0a1230)}
+:root{color-scheme:light;--bg:#ffffff;--ink:#14201b;--ink2:#4d5a54;--ink3:#86928c;--line:#e5ebe8;--soft:#eef4f1;--soft2:#dde8e2;--acc:#0b7a55;--accSoft:#dff1e8;--warn:#c2410c;--brand:#0b7a55;--onbrand:#ffffff;--rail:#0b7a55}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -275,13 +275,31 @@ details.rates summary{cursor:pointer;color:var(--ink2);padding:8px 0}
 .mcard .card{padding:0;border:0}
 .btn.danger{background:#d93a2b;color:#fff}
 .mrow .sbtn{white-space:nowrap}
+
+/* look: 유럽 기차표 */
+.top{background:var(--rail);color:#fff;margin:0 -20px;padding:14px 20px 20px;border-radius:0 0 22px 22px}
+.top .brand{font-family:"Do Hyeon",sans-serif;font-size:20px;color:#fff;letter-spacing:0}
+.top .ib{color:#fff}
+.top .acct{background:rgba(255,255,255,.16);color:#fff}
+.top h1{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:32px;letter-spacing:-.01em;color:#fff}
+.top .box{background:#fff;color:var(--ink)}
+.top .when input{background:var(--soft)}
+.card{position:relative;margin:14px 0;padding:16px 18px 14px!important;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--soft2);-webkit-mask:radial-gradient(circle 9px at 0 58px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 58px,#0000 98%,#000) right/51% 100% no-repeat}
+.card .chead{padding-bottom:12px;margin-bottom:12px;border-bottom:2px dashed var(--soft2)}
+.route{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:22px;letter-spacing:0;line-height:1.25;color:var(--rail)}
+.card:hover .route{text-decoration:none}
+.fact.strong{background:var(--rail)}
+.tab[aria-current=page]{color:var(--rail)}
+.tab[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--rail)}
+.empty b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:21px}
+
 </style>
 </head>
 <body>
 <main class="app">
   <section id="v-find">
     <header class="top">
-      <div class="toprow"><div class="brand">같이가 · 교환학생 여행 동행</div>
+      <div class="toprow"><div class="brand">같이가</div>
         <div class="icons"><button class="ib" id="bellBtn" aria-label="저장한 검색 알림"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="n" id="bellN" hidden></span></button>
         <button class="acct" id="meBtn">로그인</button></div></div>
       <h1>어디로, 언제 가요?</h1>
@@ -302,7 +320,7 @@ details.rates summary{cursor:pointer;color:var(--ink2);padding:8px 0}
     <div class="bar"><div class="summary" id="summary"></div>
       <select class="sort" id="sort" aria-label="정렬"><option value="fit">잘 맞는 순</option><option value="soon">출발 빠른 순</option><option value="new">최신 순</option></select></div>
     <div id="list"></div>
-    <p class="foot"><a href="baton.html">교환학생 물건 양도는 바통에서 →</a></p>
+    <p class="foot"><a href="baton.html">교환학생 물건 양도는 바통에서</a></p>
   </section>
 
   <section id="v-write" hidden>

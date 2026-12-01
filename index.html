@@ -7,9 +7,9 @@
 <title>바통 · 같이가</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#111012);--ink:light-dark(#141414,#f1f1ef);--ink2:light-dark(#5e6065,#a5a7ac);--ink3:light-dark(#9b9da2,#6d6f74);--line:light-dark(#ededeb,#232528);--soft:light-dark(#f5f5f3,#1a1b1d)}
+:root{color-scheme:light;--bg:#fffdf9;--ink:#141414;--ink2:#5e6065;--ink3:#9b9da2;--line:#ededeb;--soft:#f5f5f3}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 main{max-width:480px;margin:0 auto;padding:40px 20px}
@@ -17,20 +17,31 @@ main{max-width:480px;margin:0 auto;padding:40px 20px}
 h1{font-size:28px;line-height:1.2;letter-spacing:-.03em;margin:6px 0 24px}
 a.app{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:18px;margin-bottom:12px;border-radius:18px;text-decoration:none;color:inherit;transition:transform .15s}
 a.app:active{transform:scale(.98)}
-a.app.b{background:light-dark(#fff0e7,#231914)}
-a.app.g{background:light-dark(#eaf1ff,#161d2c)}
-h1 em{font-style:normal;color:light-dark(#e2502c,#ff7a52)}
-h1 em.g{color:light-dark(#2563eb,#6b93ff)}
+a.app.b{background:#fff0e7}
+a.app.g{background:#eaf1ff}
+h1 em{font-style:normal;color:#e2502c}
+h1 em.g{color:#2563eb}
 a.app i{width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
 a.app b{display:block;font-size:18px}
 a.app span{color:var(--ink2);font-size:14px}
 p{color:var(--ink3);font-size:13px;margin-top:24px}
+
+main{padding-top:48px}
+h1{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:0 0 28px}
+a.app{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 22px 24px;border-radius:22px;margin-bottom:14px}
+a.app i{display:none}
+a.app b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:30px;line-height:1.1}
+a.app.b{background:#ffd43b;color:#1d1c1a}
+a.app.b span{color:#1d1c1a;opacity:.8}
+a.app.g{background:#0b7a55;color:#fff}
+a.app.g span{color:#fff;opacity:.85}
+a.app span{font-size:15px}
+
 </style>
 </head>
 <body>
 <main>
-  <div class="brand">교환학생 중고거래 · 동행 구하기</div>
-  <h1>귀국할 땐 <em>처분</em>하고,<br>있는 동안엔 <em class="g">같이 여행</em> 가요</h1>
+    <h1>귀국할 땐 처분하고,<br>있는 동안엔 같이 여행 가요</h1>
   <a class="app b" href="baton.html"><i style="background:#e2502c"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 18 18 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></i><span><b>바통</b>귀국하는 사람은 짐 처분, 새로 오는 사람은 싸게 구해요. 내 도착일에 받을 수 있는 것만 골라 봐요.</span></a>
   <a class="app g" href="gachiga.html"><i style="background:#2563eb"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="9" cy="12" r="3.5" fill="#fff"/><circle cx="16" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="2"/></svg></i><span><b>같이가</b>날짜랑 도시로 동행 찾고, 다녀와서 정산까지.</span></a>
   <p>계정 하나로 둘 다 써요. 비번 없이 이메일 코드로 로그인.</p>
