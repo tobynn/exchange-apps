@@ -36,12 +36,12 @@ a{color:var(--acc)}
   const m=document.getElementById("m");
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const cfg=window.APP_CONFIG||{};
-  const KEY=cfg.supabaseKey||cfg.supabaseAnonKey;if(!cfg.supabaseUrl||!KEY||!window.supabase){m.innerHTML='<div class="empty">아직 서버가 연결되지 않았어요.</div>';return}
+  const KEY=cfg.supabaseKey||cfg.supabaseAnonKey;if(!cfg.supabaseUrl||!KEY||!window.supabase){m.innerHTML='<div class="empty">서버가 연결되지 않았습니다.</div>';return}
   const sb=supabase.createClient(cfg.supabaseUrl,KEY,{auth:{persistSession:false}});
   const id=new URLSearchParams(location.search).get("trip");
-  if(!id||!/^[0-9a-f-]{36}$/.test(id)){m.innerHTML='<div class="empty">링크가 올바르지 않아요.</div>';return}
+  if(!id||!/^[0-9a-f-]{36}$/.test(id)){m.innerHTML='<div class="empty">링크가 올바르지 않습니다.</div>';return}
   const {data:t,error}=await sb.from("gachiga_trips").select("*, owner:profiles!gachiga_trips_owner_id_fkey(nickname,school,school_verified)").eq("id",id).maybeSingle();
-  if(error||!t){m.innerHTML='<div class="empty">일정을 찾을 수 없어요. 삭제됐을 수 있어요.</div>';return}
+  if(error||!t){m.innerHTML='<div class="empty">일정을 찾을 수 없습니다. 삭제되었을 수 있습니다.</div>';return}
   let school="";if(t.owner&&t.owner.school){const s=await sb.from("schools").select("name").eq("code",t.owner.school).maybeSingle();school=s.data?s.data.name:""}
   const pd=s=>{const[y,mo,d]=s.split("-").map(Number);return new Date(y,mo-1,d)},WD="일월화수목금토";
   const md=s=>{const d=pd(s);return `${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`};
@@ -51,9 +51,9 @@ a{color:var(--acc)}
   document.title=`${stops.map(s=>s.c).join(" → ")} · 같이가`;
   m.innerHTML=`<div class="brand">같이가 여행 일정</div>
     <h1>${esc(stops.map(s=>s.c).join(" → "))}</h1><div class="dates">${md(t.date_from)} – ${md(t.date_to)} · ${nights(t.date_from,t.date_to)}박</div>
-    <div class="sec">도시별 일정</div>${stops.map(s=>{const n=nights(s.s,s.e),on=pd(s.s)<=today&&today<=pd(s.e);return `<div class="st${on?" now":""}"><span class="d">${md(s.s).replace(/월 /,"/").replace("일","")}</span><span class="c">${esc(s.c)}<small>${n>0?n+"박":"당일"}${on?" · 지금 여기 있어요":""}</small></span></div>`}).join("")}
-    <div class="sec">함께하는 사람</div><div class="box"><b>${esc(t.owner?t.owner.nickname:"")}</b>${t.owner&&t.owner.school_verified?'<span class="ver">학교 메일 인증</span>':""}${school?` · ${esc(school)}`:""}<br>총 ${t.total}명이 함께 가요 · 숙소 ${esc(t.stay)}${t.share?" (같이 써요)":""}</div>
-    <p class="foot">교환학생 동행 찾기 서비스 '같이가'에서 공유한 일정이에요. 실제 일정은 여행 중에 바뀔 수 있어요.</p>`;
+    <div class="sec">도시별 일정</div>${stops.map(s=>{const n=nights(s.s,s.e),on=pd(s.s)<=today&&today<=pd(s.e);return `<div class="st${on?" now":""}"><span class="d">${md(s.s).replace(/월 /,"/").replace("일","")}</span><span class="c">${esc(s.c)}<small>${n>0?n+"박":"당일"}${on?" · 현재 위치":""}</small></span></div>`}).join("")}
+    <div class="sec">함께하는 사람</div><div class="box"><b>${esc(t.owner?t.owner.nickname:"")}</b>${t.owner&&t.owner.school_verified?'<span class="ver">학교 메일 인증</span>':""}${school?` · ${esc(school)}`:""}<br>총 ${t.total}명 동행 · 숙소 ${esc(t.stay)}${t.share?" (공유)":""}</div>
+    <p class="foot">교환학생 동행 찾기 서비스 '같이가'에서 공유된 일정입니다. 실제 일정은 변경될 수 있습니다.</p>`;
 })();
 </script>
 </body>
