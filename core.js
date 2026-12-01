@@ -18,9 +18,9 @@
   const CODES = {
     NOT_SIGNED_IN: '로그인이 필요해요', PROFILE_REQUIRED: '프로필을 먼저 만들어 주세요', POST_CLOSED: '마감된 글이에요',
     OWN_POST: '내 글에는 요청할 수 없어요', ALREADY_REQUESTED: '이 글에 이미 진행 중인 요청이 있어요. 내 거래에서 확인해 주세요',
-    ITEM_SOLD: '그사이 판매된 물건이 있어요. 새로고침해 주세요', NO_BUNDLE: '일괄 양도가 없는 글이에요', NO_ITEMS: '물건을 하나 이상 골라 주세요',
+    ITEM_SOLD: '그사이 판매된 물건이 있어요. 새로고침해 주세요', NO_BUNDLE: '한꺼번에 팔지 않는 글이에요', NO_ITEMS: '물건을 하나 이상 골라 주세요',
     ITEM_INVALID: '물건 이름(40자 이내)과 가격(€0~5000)을 확인해 주세요', ITEMS_INVALID: '물건은 1~40개까지 올릴 수 있어요',
-    METHOD_REQUIRED: '인계 방법을 하나 이상 골라 주세요', KEEPER_NOT_FOUND: '선택한 보관자를 찾을 수 없어요', LOCKER_FEE_INVALID: '보관함 요금을 확인해 주세요',
+    METHOD_REQUIRED: '넘기는 방법을 하나 이상 골라 주세요', KEEPER_NOT_FOUND: '고른 보관 글을 찾을 수 없어요', LOCKER_FEE_INVALID: '보관함 요금을 확인해 주세요',
     BAD_TRANSITION: '지금 단계에서는 할 수 없어요. 새로고침해 주세요', NOT_FOUND: '찾을 수 없어요', CODE_NOT_FOUND: '초대 코드를 찾을 수 없어요',
     PAYER_INVALID: '낸 사람을 다시 골라 주세요', AMONG_INVALID: '나눌 사람을 다시 골라 주세요', STOPS_INVALID: '도시는 1~15개까지예요',
     STOP_INVALID: '도시 도착일이 전체 일정 안에 있어야 해요'
@@ -88,7 +88,7 @@
   function openLogin(reason, s) {
     step = s || 'email';
     if (step === 'email') {
-      ui.openSheet('로그인', `<p class="lead" style="margin:0 0 14px">${esc(reason || '이메일로 받은 코드로 로그인해요. 비밀번호는 없어요.')}</p>
+      ui.openSheet('로그인', `<p class="lead" style="margin:0 0 14px">${esc(reason || '비번 없이 이메일 코드로 로그인해요.')}</p>
         <div class="field"><label class="flabel" for="cxEmail">이메일</label>
         <input class="in" id="cxEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" value="${esc(emailSent)}">
         <div class="cx-note">학교 메일로 로그인하면 <b>학교 인증</b> 배지가 붙어요.</div>
@@ -96,7 +96,7 @@
         `<button class="btn" data-cx="send">코드 받기</button>`, true);
       setTimeout(() => $('cxEmail') && $('cxEmail').focus(), 360);
     } else if (step === 'code') {
-      ui.openSheet('코드 입력', `<p class="lead" style="margin:0 0 14px"><b>${esc(emailSent)}</b>로 코드를 보냈어요. 메일이 안 보이면 스팸함도 확인해 주세요. 메일 속 링크를 눌러도 로그인돼요.</p>
+      ui.openSheet('코드 입력', `<p class="lead" style="margin:0 0 14px"><b>${esc(emailSent)}</b>로 코드 보냈어요. 안 오면 스팸함도 봐 주세요.</p>
         <input class="in cx-code" id="cxCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="${'0'.repeat(OTP)}" aria-label="받은 코드">
         <div class="cx-err" id="cxErr" role="alert"></div>
         <div class="cx-row"><button class="cx-link" data-cx="back">이메일 다시 입력</button><button class="cx-link" data-cx="resend" id="cxResend"></button></div>`,
@@ -104,7 +104,7 @@
       tick(); clearInterval(timer); timer = setInterval(tick, 1000);
       setTimeout(() => $('cxCode') && $('cxCode').focus(), 360);
     } else {
-      ui.openSheet('프로필 만들기', `<p class="lead" style="margin:0 0 14px">글과 요청에 보이는 정보예요. 이메일은 다른 사람에게 보이지 않아요.</p>${profileFields(profile || {})}
+      ui.openSheet('프로필 만들기', `<p class="lead" style="margin:0 0 14px">글에 같이 보이는 정보예요. 이메일은 안 보여요.</p>${profileFields(profile || {})}
         <div class="cx-err" id="cxErr" role="alert"></div>`, `<button class="btn" data-cx="saveProfile">시작하기</button>`, false);
     }
   }
@@ -133,7 +133,7 @@
     busy(btn, false, '로그인');
     if (error) return showErr(msg(error));
     user = data.user; await loadProfile(); emit();
-    if (profile) { ui.closeSheet(); ui.toast(`${profile.nickname}님, 다시 왔어요`); finish(true); }
+    if (profile) { ui.closeSheet(); ui.toast(`${profile.nickname}님 어서 와요`); finish(true); }
     else openLogin('', 'profile');
   }
 
@@ -165,7 +165,7 @@
     busy(btn, false);
     if (error) return showErr(msg(error));
     const first = !profile; profile = data; emit();
-    ui.closeSheet(); ui.toast(first ? `환영해요, ${profile.nickname}님` : '저장했어요');
+    ui.closeSheet(); ui.toast(first ? `반가워요, ${profile.nickname}님` : '저장했어요');
     finish(true);
   }
 
@@ -197,7 +197,7 @@
   let afterAddSchool = null;
   function openAddSchool(back) {
     afterAddSchool = back;
-    ui.openSheet('학교 추가', `<p class="lead" style="margin:0 0 14px">목록에 없는 교환 학교를 추가해요. 학교 메일 인증 도메인은 관리자가 따로 확인해서 넣어요.</p>
+    ui.openSheet('학교 추가', `<p class="lead" style="margin:0 0 14px">목록에 없는 학교를 추가해요.</p>
       <div class="field"><label class="flabel" for="cxSn">학교 이름</label><input class="in" id="cxSn" maxlength="60" placeholder="예: Universität Hamburg"></div>
       <div class="row2"><div class="field"><label class="flabel" for="cxSc">도시</label><input class="in" id="cxSc" maxlength="30" placeholder="예: 함부르크"></div>
       <div class="field"><label class="flabel" for="cxSk">나라</label><input class="in" id="cxSk" maxlength="30" placeholder="예: 독일"></div></div><div class="cx-err" id="cxErr" role="alert"></div>`,
@@ -225,7 +225,7 @@
     if (!user) return requireLogin('신고하려면 로그인이 필요해요');
     reportTarget = { kind, id };
     const R = ['사기가 의심돼요', '부적절한 내용이에요', '스팸·광고예요', '이미 끝난 글이에요'];
-    ui.openSheet('신고하기', `<p class="lead" style="margin:0 0 12px">운영자가 확인하고 처리해요. 신고한 사람은 상대에게 알려지지 않아요.</p>
+    ui.openSheet('신고하기', `<p class="lead" style="margin:0 0 12px">운영자가 보고 처리해요. 누가 신고했는지는 상대가 몰라요.</p>
       <div class="pick" id="cxReasons">${R.map(r => `<button type="button" class="chip" data-cxr="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join('')}</div>
       <textarea class="in" id="cxRep" maxlength="400" style="margin-top:12px" placeholder="자세한 내용 (선택)"></textarea><div class="cx-err" id="cxErr" role="alert"></div>`,
       `<button class="btn" data-cx="sendReport">신고하기</button>`, true);
@@ -239,7 +239,7 @@
     const { error } = await sb.from('reports').insert({ kind: reportTarget.kind, target_id: String(reportTarget.id), reason: reason.slice(0, 500) });
     busy(btn, false);
     if (error) return showErr(msg(error));
-    ui.closeSheet(); ui.toast('신고했어요. 확인 후 처리할게요');
+    ui.closeSheet(); ui.toast('신고 접수됐어요');
   }
 
   // ---------- 사진 ----------
