@@ -390,6 +390,20 @@ create table if not exists public.gachiga_trips (
 );
 create index if not exists gachiga_trips_dates on public.gachiga_trips (date_to, date_from);
 
+-- 짧은 동행(식사·관광·사진 등)
+alter table public.gachiga_trips add column if not exists kind text not null default 'trip';
+alter table public.gachiga_trips add column if not exists meet_time time;
+alter table public.gachiga_trips add column if not exists place text not null default '';
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'gachiga_trips_kind_chk') then
+    alter table public.gachiga_trips add constraint gachiga_trips_kind_chk check (kind in ('trip','meal','tour','photo','etc'));
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'gachiga_trips_place_chk') then
+    alter table public.gachiga_trips add constraint gachiga_trips_place_chk check (char_length(place) <= 60);
+  end if;
+end $$;
+
+
 create or replace function public.gachiga_trips_guard() returns trigger
 language plpgsql as $$
 declare s jsonb;
