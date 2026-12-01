@@ -322,7 +322,7 @@ details.rates summary{cursor:pointer;color:var(--ink2);padding:8px 0}
       <div class="field"><span class="flabel">모집 성별</span><div class="seg" id="wGender"></div></div>
       <div class="field"><span class="flabel">여행 스타일 <span class="hint">최대 3개</span></span><div class="pick" id="wStyle"></div></div>
       <div class="field"><span class="flabel">숙소</span><div class="pick" id="wStay"></div>
-        <label class="tg">숙소 같이 잡아요 (방값 N빵)<input type="checkbox" id="wShare" checked></label>
+        <label class="tg">숙소 같이 잡아요 (방값 나눠 내요)<input type="checkbox" id="wShare" checked></label>
         <div id="costBox"><input class="in" type="number" min="0" id="wStayCost" placeholder="숙소 총액 € (전체 일정, 전체 인원)" style="margin-top:10px" aria-label="숙소 총액 유로"><div class="calc" id="costCalc"></div></div></div>
       <div class="field"><span class="flabel">하루 예산 <span class="hint">숙소 제외, €</span></span><div class="row2"><input class="in" type="number" min="0" id="wBmin" aria-label="최소 예산"><input class="in" type="number" min="0" id="wBmax" aria-label="최대 예산"></div></div>
       <div class="field"><label class="flabel" for="wIntro">하고 싶은 말</label><textarea class="in" id="wIntro" maxlength="500" placeholder="꼭 가고 싶은 데, 원하는 동행 스타일 등"></textarea></div>
@@ -335,8 +335,8 @@ details.rates summary{cursor:pointer;color:var(--ink2);padding:8px 0}
   </section>
 
   <section id="v-settle" hidden>
-    <div class="toprow" style="padding-top:14px"><h2 style="margin:8px 0 4px">N빵 정산</h2><button class="acct" id="sRefresh">새로고침</button></div>
-    <p class="lead">유로든 코루나든 쓴 거 적으면 원화로 N빵해서 누가 누구한테 얼마 보내면 되는지 계산해 줘요. 초대 코드 보내면 같이 적을 수 있어요.</p>
+    <div class="toprow" style="padding-top:14px"><h2 style="margin:8px 0 4px">여행 정산</h2><button class="acct" id="sRefresh">새로고침</button></div>
+    <p class="lead">유로든 코루나든 쓴 거 적으면 원화로 나눠서 누가 누구한테 얼마 보내면 되는지 계산해 줘요. 초대 코드 보내면 같이 적을 수 있어요.</p>
     <div class="gsel" id="gsel"></div>
     <div id="settleBody"></div>
   </section>
@@ -542,7 +542,7 @@ function shareText(t){
 }
 const familyLink=t=>`${location.origin}${location.pathname.replace(/gachiga(\.html)?$/,"")}share.html?trip=${t.id}`;
 function familyText(t){
-  return `[같이가 일정 공유]\n이 일정으로 교환학생 동행과 여행해요.\n\n${segs(t).map(x=>`· ${sd(x.s)}–${sd(x.e)} ${x.c}${COUNTRY[x.c]?` (${COUNTRY[x.c]})`:""}`).join("\n")}\n\n모집자: ${t.who}\n숙소: ${t.stay}${t.share?" (동행과 같이)":""}\n일정 페이지: ${familyLink(t)}\n\n일정이 바뀌면 다시 알려 줄게요.`;
+  return `[같이가 일정 공유]\n이 일정으로 교환학생 동행과 여행해요.\n\n${segs(t).map(x=>`· ${sd(x.s)}–${sd(x.e)} ${x.c}${COUNTRY[x.c]?` (${COUNTRY[x.c]})`:""}`).join("\n")}\n\n글쓴이: ${t.who}\n숙소: ${t.stay}${t.share?" (동행과 같이)":""}\n일정 페이지: ${familyLink(t)}\n\n일정이 바뀌면 다시 알려 줄게요.`;
 }
 
 /* ---------- 자세히 ---------- */
@@ -551,7 +551,7 @@ function compatHTML(t){
   if(!c)return `<p class="lead" style="margin:0">${me()?"내 정보에서 여행 MBTI 5문항 하면 이 사람이랑 얼마나 맞는지 나와요.":"로그인하고 여행 MBTI 하면 이 사람이랑 얼마나 맞는지 나와요."}</p><div class="acts"><button class="sbtn" data-card="1">${me()?"여행 MBTI 하기":"로그인"}</button></div>`;
   const mc=myCard();
   return `<div class="cmp">${CARDQ.map(([q,opts],i)=>{const mine=mc[i],th=t.card[i],dd=c.d[i];return `<div class="cq"><span>${q}</span><span class="scale">${[0,1,2].map(k=>`<i class="${k===mine&&k===th?"both":k===th?"them":k===mine?"me":""}"></i>`).join("")}</span><span class="cv ${dd===0?"ok":dd===1?"mid":"no"}">${dd===0?"같아요":dd===1?"비슷해요":"좀 달라요"}</span></div><div class="ends"><span></span><span>${opts.map(x=>`<span>${x}</span>`).join("")}</span><span></span></div>`}).join("")}</div>
-  <p class="lead" style="margin:10px 0 0;font-size:13px">진한 점이 모집자, 빈 점이 나예요.</p>`;
+  <p class="lead" style="margin:10px 0 0;font-size:13px">진한 점이 글쓴이, 빈 점이 나예요.</p>`;
 }
 function reviewsHTML(t){
   const r=revs(t);if(!r.length)return `<p class="lead" style="margin:0">아직 후기가 없어요. 같이 다녀온 사람만 쓸 수 있어요.</p>`;
@@ -561,9 +561,9 @@ function reviewsHTML(t){
 function joinHTML(t){
   if(t.ownerId===me())return `<div class="join"><b>내 모집글이에요</b>저장 > 참여 확인, 인원, 마감은 여기서 해요.</div>`;
   const m=D.memberships.find(x=>x.trip.id===t.id);
-  if(!m)return `<div class="join"><b>오픈채팅에서 같이 가기로 했어요?</b>같이 간다고 누르면 모집자가 확인해요. 확인되면 다녀와서 후기 쓰고 정산도 같이 할 수 있어요.<div class="acts"><button class="sbtn dark" data-joinreq="${esc(t.id)}">같이 가기로 했어요</button></div></div>`;
+  if(!m)return `<div class="join"><b>오픈채팅에서 같이 가기로 했어요?</b>같이 간다고 누르면 글쓴이가 확인해요. 확인되면 다녀와서 후기 쓰고 정산도 같이 할 수 있어요.<div class="acts"><button class="sbtn dark" data-joinreq="${esc(t.id)}">같이 가기로 했어요</button></div></div>`;
   return m.status==="approved"?`<div class="join"><b>참여 확인됨</b>여행이 시작되면 저장 > 다녀온 여행에서 후기 쓸 수 있어요.<div class="acts"><button class="sbtn" data-settle="${esc(t.id)}">이 여행 정산 만들기</button><button class="sbtn" data-leave="${esc(t.id)}">같이 간 기록 지우기</button></div></div>`
-    :`<div class="join"><b>참여 확인 기다리는 중</b>모집자가 확인하면 바뀌어요.<div class="acts"><button class="sbtn" data-leave="${esc(t.id)}">요청 취소</button></div></div>`;
+    :`<div class="join"><b>참여 확인 기다리는 중</b>글쓴이가 확인하면 바뀌어요.<div class="acts"><button class="sbtn" data-leave="${esc(t.id)}">요청 취소</button></div></div>`;
 }
 function openTrip(id){
   const t=byId(id);if(!t)return toast("동행글을 찾을 수 없어요");
@@ -632,7 +632,7 @@ function renderSaved(){
     return `<div class="mcard">${cardHTML(t,true)}
     <div class="why" style="font-size:13px;color:var(--ink3);margin-top:8px">같이 간 사람 ${others.map(o=>esc(o.name)).join(", ")||"없음"}${others.length?` · 후기 ${done}/${others.length}`:""}</div>
     <div class="acts">${others.length?`<button class="sbtn${done<others.length?" dark":""}" data-review="${esc(t.id)}">${done?"후기 고치기·더 쓰기":"후기 쓰기"}</button>`:""}<button class="sbtn" data-settle="${esc(t.id)}">정산</button></div></div>`}).join("")
-    :`<div class="empty"><b>다녀온 여행이 아직 없어요</b>동행글에서 '같이 가기로 했어요'를 누르고 모집자가 확인하면 여기 떠요. 출발일부터 후기 쓸 수 있어요.</div>`;
+    :`<div class="empty"><b>다녀온 여행이 아직 없어요</b>동행글에서 '같이 가기로 했어요'를 누르고 글쓴이가 확인하면 여기 떠요. 출발일부터 후기 쓸 수 있어요.</div>`;
 }
 function openReview(tid,who){
   const t=byId(tid),others=participants(t).filter(p=>p.id!==me());if(!others.length)return;
@@ -861,7 +861,7 @@ $("sBody").addEventListener("click",async e=>{
   else if(d.copy){copy(shareText(byId(d.copy)),"링크랑 모집글 복사했어요")}
   else if(d.report){Core.report("gachiga_trip",d.report)}
   else if(d.card){if(await Core.requireLogin("여행 MBTI 하려면 로그인해 주세요"))Core.openAccount()}
-  else if(d.joinreq){if(!(await Core.requireLogin()))return;const {error}=await sb.from("gachiga_members").insert({trip_id:d.joinreq});if(error)return fail(error);await loadMine();openTrip(d.joinreq);toast("모집자한테 확인 요청 보냈어요")}
+  else if(d.joinreq){if(!(await Core.requireLogin()))return;const {error}=await sb.from("gachiga_members").insert({trip_id:d.joinreq});if(error)return fail(error);await loadMine();openTrip(d.joinreq);toast("글쓴이한테 확인 요청 보냈어요")}
   else if(d.leave){const {error}=await sb.from("gachiga_members").delete().eq("trip_id",d.leave).eq("user_id",me());if(error)return fail(error);await loadMine();openTrip(d.leave)}
   else if(d.settle){settleFor(d.settle)}
   else if(d.rt){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}
