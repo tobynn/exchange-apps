@@ -460,7 +460,7 @@ const ST=["요청","송금했어요","송금 확인","전달 완료"];
 
 /* ---------- 상태 ---------- */
 function defaultArrive(){const d=new Date(),m=d.getMonth()+1,y=d.getFullYear();return m>=9||m<=2?`${m>=9?y+1:y}-03-01`:`${y}-10-01`}
-function termText(){const d=new Date(),m=d.getMonth()+1,y=d.getFullYear();if(m>=9||m<=2){const a=m>=9?y:y-1;return `${a}/${String(a+1).slice(2)} 겨울학기에서 ${a+1} 여름학기로`}return `${y} 여름학기에서 ${y}/${String(y+1).slice(2)} 겨울학기로`}
+function termText(){const d=new Date(),m=d.getMonth()+1,y=d.getFullYear();if(m>=9||m<=2){const a=m>=9?y:y-1;return `${a+1} 여름학기 도착 기준`}return `${y}/${String(y+1).slice(2)} 겨울학기 도착 기준`}
 const state={schoolPicked:false,school:null,arrive:defaultArrive(),cat:"all",onlyOk:false,sort:"match",q:"",view:"browse",bview:"posts",form:"post",seg:"sent",check:{},cart:[],editId:null};
 try{const s=JSON.parse(localStorage.getItem("baton.v3")||"{}");["school","schoolPicked","arrive","check","cart"].forEach(k=>{if(s[k]!==undefined)state[k]=s[k]})}catch(e){}
 const save=()=>{try{localStorage.setItem("baton.v3",JSON.stringify({school:state.school,schoolPicked:state.schoolPicked,arrive:state.arrive,check:state.check,cart:state.cart}))}catch(e){}};
