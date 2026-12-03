@@ -713,3 +713,21 @@ grant execute on function public.settle_has_access(uuid) to anon, authenticated;
 grant execute on function public.is_school_domain(text) to anon, authenticated;
 
 notify pgrst, 'reload schema';
+
+-- 사용자가 추가한 도시
+create table if not exists public.cities (
+  name        text primary key check (char_length(name) between 1 and 30),
+  country     text not null check (char_length(country) between 1 and 30),
+  created_by  uuid default auth.uid() references auth.users on delete set null,
+  created_at  timestamptz not null default now()
+);
+alter table public.cities enable row level security;
+drop policy if exists read_all on public.cities;
+create policy read_all on public.cities for select using (true);
+drop policy if exists add_city on public.cities;
+create policy add_city on public.cities for insert to authenticated with check (created_by = auth.uid());
+grant select on public.cities to anon, authenticated;
+grant insert on public.cities to authenticated;
+
+
+notify pgrst, 'reload schema';

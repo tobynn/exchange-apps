@@ -196,6 +196,7 @@
   // ---------- 학교 추가 ----------
   let afterAddSchool = null;
   function openAddSchool(back) {
+    if (!user) return requireLogin('학교 추가는 로그인 후 이용할 수 있습니다');
     afterAddSchool = back;
     ui.openSheet('학교 추가', `<p class="lead" style="margin:0 0 14px">목록에 없는 학교를 추가합니다.</p>
       <div class="field"><label class="flabel" for="cxSn">학교 이름</label><input class="in" id="cxSn" maxlength="60" placeholder="예: Universität Hamburg"></div>

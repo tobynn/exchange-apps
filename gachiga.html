@@ -241,6 +241,10 @@ details.rates summary{cursor:pointer;color:var(--ink2);padding:8px 0}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
+.newc{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.newc p{margin:0 0 8px;font-size:13px;color:var(--ink2)}
+.newc .nr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;margin-top:6px}
+.newc .nr b{font-size:14px;font-weight:600}
 @media (max-width:370px){.stop{grid-template-columns:minmax(0,1fr) 128px 40px}.st{grid-template-columns:80px minmax(0,1fr) auto}}
 @media (prefers-reduced-motion:reduce){.sheet,.scrim,.toast,.tg input::after{transition:none}}
 
@@ -291,6 +295,10 @@ details.rates summary{cursor:pointer;color:var(--ink2);padding:8px 0}
 .fact.kind{background:var(--brandSoft);color:var(--brand);font-weight:600}
 .seg.s5 button{font-size:13px}
 [hidden]{display:none!important}
+.newc{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.newc p{margin:0 0 8px;font-size:13px;color:var(--ink2)}
+.newc .nr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;margin-top:6px}
+.newc .nr b{font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -306,7 +314,7 @@ details.rates summary{cursor:pointer;color:var(--ink2);padding:8px 0}
         <div class="f"><span>언제</span><div class="when"><input type="date" id="dFrom" aria-label="출발일"><i>–</i><input type="date" id="dTo" aria-label="돌아오는 날"></div></div>
         <div class="norm" id="norm"></div>
       </div>
-      <datalist id="cityList"></datalist>
+      <datalist id="cityList"></datalist><datalist id="countryList"></datalist>
     </header>
     <div id="setup"></div>
     <div class="kinds" id="kinds"></div>
@@ -331,13 +339,13 @@ details.rates summary{cursor:pointer;color:var(--ink2);padding:8px 0}
     <form id="wform" novalidate>
       <div class="field"><span class="flabel">모집 유형</span><div class="seg s5" id="wKind"></div></div>
       <div id="meetBox" hidden>
-        <div class="field"><label class="flabel" for="wCity">도시</label><input class="in" id="wCity" maxlength="30" list="cityList" placeholder="예: 빈"><div class="err" id="eCity">도시를 입력해 주세요</div></div>
+        <div class="field"><label class="flabel" for="wCity">도시</label><input class="in" id="wCity" maxlength="30" list="cityList" placeholder="예: 빈"><div id="newCity1"></div><div class="err" id="eCity">도시를 입력해 주세요</div><div class="err" id="eNewC1">새 도시의 나라를 입력해 주세요</div></div>
         <div class="field"><label class="flabel" for="wPlace">장소</label><input class="in" id="wPlace" maxlength="60" placeholder="예: 식당 이름"></div>
         <div class="field"><span class="flabel">일시</span><div class="row2"><input class="in" type="date" id="wDate" aria-label="날짜"><input class="in" type="time" id="wTime" aria-label="시간"></div><div class="err" id="eDate">날짜를 선택해 주세요</div></div>
         <div class="field"><label class="flabel" for="wCost">1인 예상 비용 <span class="hint">€, 선택</span></label><input class="in" type="number" min="0" id="wCost" placeholder="예: 25"></div>
       </div>
       <div class="field" data-trip><span class="flabel">경로 <span class="hint">도시마다 도착일</span></span>
-        <div id="stops"></div><button type="button" class="add" id="addStop">+ 도시 추가</button><div class="err" id="eStops">도시를 하나 이상 입력해 주세요</div></div>
+        <div id="stops"></div><button type="button" class="add" id="addStop">+ 도시 추가</button><div id="newCities"></div><div class="err" id="eStops">도시를 하나 이상 입력해 주세요</div><div class="err" id="eNewC">새 도시의 나라를 입력해 주세요</div></div>
       <div class="field" data-trip><span class="flabel">전체 일정</span><div class="row2"><input class="in" type="date" id="wFrom" aria-label="출발일"><input class="in" type="date" id="wTo" aria-label="돌아오는 날"></div><div class="err" id="eDates">돌아오는 날은 출발일 이후여야 합니다 (최대 120일)</div>
         <label class="tg">일부 구간 동행 가능<input type="checkbox" id="wPart" checked></label></div>
       <div class="field"><span class="flabel">인원</span><div class="row2">
@@ -402,6 +410,32 @@ const GEN={any:"성별 무관",f:"여성만",m:"남성만"};
 const KINDS={trip:"여행 동행",meal:"식사",tour:"관광·투어",photo:"사진",etc:"기타"};
 const PLACEHOLD={meal:"예: 식당 이름",tour:"예: 쇤브룬 궁전",photo:"예: 벨베데레 궁전 앞",etc:"예: 만날 장소"};
 const isTrip=t=>(t.kind||"trip")==="trip";
+const findCity=v=>{const x=v.trim().toLowerCase();return x?CITIES.find(([c,,al])=>c.toLowerCase()===x||al.includes(x)):null};
+const unknownCities=list=>[...new Set(list.map(c=>c.trim()).filter(c=>c&&!findCity(c)))];
+function newCityHTML(list){
+  if(!list.length)return "";
+  return `<div class="newc"><p>목록에 없는 도시입니다. 나라를 입력하면 도시 목록에 추가됩니다.</p>${list.map(c=>`<div class="nr"><b>${esc(c)}</b><input class="in" data-nc="${esc(c)}" maxlength="30" placeholder="나라 (예: 독일)" value="${esc(W.newC[c]||"")}" list="countryList" aria-label="${esc(c)} 나라"></div>`).join("")}</div>`;
+}
+function renderNewCities(){
+  if(W.kind==="trip"){$("newCities").innerHTML=newCityHTML(unknownCities(W.stops.map(s=>s[0])));$("newCity1").innerHTML=""}
+  else{$("newCity1").innerHTML=newCityHTML(unknownCities([$("wCity").value]));$("newCities").innerHTML=""}
+}
+function addCityLocal(c,k){if(findCity(c))return;CITIES.push([c,k,[c.toLowerCase()]]);COUNTRY[c]=k;fillCityLists()}
+function fillCityLists(){
+  $("cityList").innerHTML=CITIES.map(([c])=>`<option value="${esc(c)}">`).join("");
+  $("countryList").innerHTML=[...new Set(CITIES.map(x=>x[1]))].sort().map(k=>`<option value="${esc(k)}">`).join("");
+}
+async function loadCities(){
+  if(!sb)return;const {data}=await sb.from("cities").select("name,country").limit(2000);
+  (data||[]).forEach(r=>{if(!findCity(r.name)){CITIES.push([r.name,r.country,[r.name.toLowerCase()]]);COUNTRY[r.name]=r.country}});fillCityLists();
+}
+async function saveNewCities(list){
+  const rows=list.map(c=>({name:c,country:(W.newC[c]||"").trim()}));
+  if(!rows.length)return true;
+  const {error}=await sb.from("cities").upsert(rows,{onConflict:"name",ignoreDuplicates:true});
+  if(error){$("eSubmit").textContent=Core.msg(error);return false}
+  rows.forEach(r=>addCityLocal(r.name,r.country));return true;
+}
 const CARDQ=[["생활 패턴",["아침형","상관없음","저녁형"]],["걷기",["하루 1만 보","2만 보","3만 보+"]],["계획",["꼼꼼히","큰 틀만","즉흥"]],["술",["안 마심","가끔","좋아함"]],["사진",["조금","적당히","많이"]]];
 const RTAGS=["시간 약속 잘 지켜요","정산이 깔끔해요","대화가 편해요","일정 조율을 잘해요","다시 같이 가고 싶어요"];
 const CITIES=[["프라하","체코",["프라하","praha","prague"]],["빈","오스트리아",["빈","비엔나","wien","vienna"]],["잘츠부르크","오스트리아",["잘츠부르크","salzburg"]],["할슈타트","오스트리아",["할슈타트","hallstatt"]],["부다페스트","헝가리",["부다페스트","budapest"]],["파리","프랑스",["파리","paris"]],["니스","프랑스",["니스"]],["로마","이탈리아",["로마","rome","roma"]],["피렌체","이탈리아",["피렌체","플로렌스","florence","firenze"]],["베네치아","이탈리아",["베네치아","베니스","venice","venezia"]],["밀라노","이탈리아",["밀라노","milan","milano"]],["인터라켄","스위스",["인터라켄","interlaken"]],["루체른","스위스",["루체른","luzern","lucerne"]],["취리히","스위스",["취리히","zurich","zürich"]],["리스본","포르투갈",["리스본","lisbon","lisboa"]],["포르투","포르투갈",["포르투","porto"]],["런던","영국",["런던","london"]],["에든버러","영국",["에든버러","edinburgh"]],["레이캬비크","아이슬란드",["레이캬비크","아이슬란드","reykjavik","iceland"]],["뮌헨","독일",["뮌헨","munich","münchen"]],["베를린","독일",["베를린","berlin"]],["암스테르담","네덜란드",["암스테르담","amsterdam"]],["브뤼셀","벨기에",["브뤼셀","brussels"]],["바르셀로나","스페인",["바르셀로나","barcelona"]],["마드리드","스페인",["마드리드","madrid"]],["세비야","스페인",["세비야","sevilla","seville"]],["크라쿠프","폴란드",["크라쿠프","krakow","kraków"]],["두브로브니크","크로아티아",["두브로브니크","dubrovnik"]],["코펜하겐","덴마크",["코펜하겐","copenhagen"]],["스톡홀름","스웨덴",["스톡홀름","stockholm"]]];
@@ -769,7 +803,7 @@ async function joinGroup(code){
 }
 
 /* ---------- 모집하기 ---------- */
-const W={kind:"trip",stops:[["",""]],total:3,now:1,g:"any",style:[],stay:"호스텔"};
+const W={newC:{},kind:"trip",stops:[["",""]],total:3,now:1,g:"any",style:[],stay:"호스텔"};
 function renderWrite(){
   const mt=W.kind!=="trip";
   $("wKind").innerHTML=Object.entries(KINDS).map(([k,n])=>`<button type="button" data-wk="${k}" aria-pressed="${W.kind===k}">${n==="여행 동행"?"여행":n==="관광·투어"?"관광":n}</button>`).join("");
@@ -782,14 +816,14 @@ function renderWrite(){
   $("wStyle").innerHTML=STYLES.map(s=>`<button type="button" class="chip" data-ws="${esc(s)}" aria-pressed="${W.style.includes(s)}">${esc(s)}</button>`).join("");
   $("wStay").innerHTML=STAYS.map(s=>`<button type="button" class="chip" data-wy="${esc(s)}" aria-pressed="${W.stay===s}">${esc(s)}</button>`).join("");
   $("wTitle").textContent=state.editId?"모집글 수정":"동행 모집하기";$("pasteBox").hidden=!!state.editId||mt;$("wCancel").hidden=!state.editId;$("wSubmit").textContent=state.editId?"수정 저장":"모집글 올리기";
-  updCost();
+  updCost();renderNewCities();
 }
 function updCost(){
   const c=Number($("wStayCost").value),f=$("wFrom").value,t=$("wTo").value,n=f&&t?days(f,t):0;
   $("costBox").hidden=!$("wShare").checked;
   $("costCalc").innerHTML=c>0&&n>0?`${W.total}명이 ${n}박 나누면 <b>1인 1박 약 €${Math.round(c/W.total/n)}</b> · 1인 총 €${Math.round(c/W.total)}`:"1인 1박 금액이 모집글에 표시됩니다";
 }
-function setWriteDefaults(){state.editId=null;W.kind="trip";W.stops=[["",""]];W.style=[];W.g="any";W.total=3;W.now=1;W.stay="호스텔";$("wform").reset();$("wFrom").value=valid(state.q)?state.q.from:"";$("wTo").value=valid(state.q)?state.q.to:"";$("wBmin").value="";$("wBmax").value="";$("wShare").checked=true;$("wPart").checked=true;$("wStayCost").value="";$("pasteIn").value="";$("parsed").innerHTML="";$("eSubmit").textContent="";["wCity","wPlace","wDate","wTime","wCost"].forEach(i=>$(i).value="")}
+function setWriteDefaults(){state.editId=null;W.newC={};W.kind="trip";W.stops=[["",""]];W.style=[];W.g="any";W.total=3;W.now=1;W.stay="호스텔";$("wform").reset();$("wFrom").value=valid(state.q)?state.q.from:"";$("wTo").value=valid(state.q)?state.q.to:"";$("wBmin").value="";$("wBmax").value="";$("wShare").checked=true;$("wPart").checked=true;$("wStayCost").value="";$("pasteIn").value="";$("parsed").innerHTML="";$("eSubmit").textContent="";["wCity","wPlace","wDate","wTime","wCost"].forEach(i=>$(i).value="")}
 function startEdit(id){
   const t=D.mine.find(x=>x.id===id);if(!t)return;
   setWriteDefaults();state.editId=id;
@@ -840,9 +874,11 @@ async function submitWrite(e){
   if(W.kind!=="trip")return submitMeet();
   const stops=W.stops.filter(([c])=>c.trim()).map(([c,d])=>[c.trim(),d]);
   const from=$("wFrom").value,to=$("wTo").value,chat=$("wChat").value.trim();
-  const bad=[err("eStops",!stops.length),err("eDates",!from||!to||days(from,to)<0||days(from,to)>120),err("eChat",!okChat(chat))].some(Boolean);
+  const nc=unknownCities(stops.map(s=>s[0]));
+  const bad=[err("eStops",!stops.length),err("eNewC",nc.some(c=>!(W.newC[c]||"").trim())),err("eDates",!from||!to||days(from,to)<0||days(from,to)>120),err("eChat",!okChat(chat))].some(Boolean);
   if(bad){const f=document.querySelector("#wform .err.show");f&&f.parentElement.scrollIntoView({behavior:"smooth",block:"center"});return}
   if(!(await Core.requireLogin("모집글 등록은 로그인 후 이용할 수 있습니다")))return;
+  if(!(await saveNewCities(nc)))return;
   stops.forEach((s,i)=>{if(!s[1]||s[1]<from||s[1]>to)s[1]=i?(()=>{const n=stops.length,k=Math.round(i*days(from,to)/n),d=pd(from);d.setDate(d.getDate()+k);return ymd(d)})():from});
   const bmin=Number($("wBmin").value)||0,bmax=Math.max(bmin,Number($("wBmax").value)||bmin),sc=Number($("wStayCost").value)||0;
   const row={kind:"trip",meet_time:null,place:"",stops:stops.map(([c,d])=>({c,d})),date_from:from,date_to:to,gender:W.g,total:W.total,now_count:Math.min(W.now,W.total),styles:W.style,stay:W.stay,share:$("wShare").checked,stay_cost:$("wShare").checked&&sc>0?sc:null,budget_min:bmin,budget_max:bmax,partial:$("wPart").checked,intro:$("wIntro").value.trim(),chat_url:chat};
@@ -859,9 +895,11 @@ async function submitWrite(e){
 async function submitMeet(){
   const err=(id,bad)=>{$(id).classList.toggle("show",bad);return bad};
   const city=$("wCity").value.trim(),date=$("wDate").value,time=$("wTime").value,chat=$("wChat").value.trim(),cost=Math.max(0,Math.round(Number($("wCost").value)||0));
-  const bad=[err("eCity",!city),err("eDate",!date),err("eChat",!okChat(chat))].some(Boolean);
+  const nc=unknownCities([city]);
+  const bad=[err("eCity",!city),err("eNewC1",nc.some(c=>!(W.newC[c]||"").trim())),err("eDate",!date),err("eChat",!okChat(chat))].some(Boolean);
   if(bad){const f=document.querySelector("#wform .err.show");f&&f.parentElement.scrollIntoView({behavior:"smooth",block:"center"});return}
   if(!(await Core.requireLogin("모집글 등록은 로그인 후 이용할 수 있습니다")))return;
+  if(!(await saveNewCities(nc)))return;
   const row={kind:W.kind,stops:[{c:city,d:date}],date_from:date,date_to:date,meet_time:time||null,place:$("wPlace").value.trim(),gender:W.g,total:W.total,now_count:Math.min(W.now,W.total),styles:[],stay:"",share:false,stay_cost:null,budget_min:0,budget_max:cost,partial:false,intro:$("wIntro").value.trim(),chat_url:chat};
   const btn=$("wSubmit");btn.disabled=true;
   const q=state.editId?sb.from("gachiga_trips").update(row).eq("id",state.editId).select(`*, ${OSEL}`).single():sb.from("gachiga_trips").insert(row).select(`*, ${OSEL}`).single();
@@ -895,7 +933,7 @@ $("norm").addEventListener("click",async e=>{
 $("setup").addEventListener("click",e=>{if(e.target.closest("#retry"))loadTrips().then(renderFind)});
 $("okOnly").addEventListener("click",()=>{state.ok=!state.ok;renderFind()});
 $("partOnly").addEventListener("click",()=>{state.part=!state.part;renderFind()});
-$("kinds").addEventListener("click",e=>{const b=e.target.closest("[data-kind]");if(!b)return;state.kind=b.dataset.kind;renderFind()});
+$("kinds").addEventListener("click",e=>{const b=e.target.closest("[data-kind]");if(!b)return;state.kind=b.dataset.kind;if(!["all","trip"].includes(state.kind)){const d=pd(TODAY);d.setDate(d.getDate()+14);state.q.from=TODAY;state.q.to=ymd(d);save()}renderFind()});
 $("shareOnly").addEventListener("click",()=>{state.share=!state.share;renderFind()});
 $("sort").addEventListener("change",e=>{state.sort=e.target.value;renderFind()});
 $("filterBtn").addEventListener("click",openFilters);$("meBtn").addEventListener("click",()=>Core.user?Core.openAccount():Core.requireLogin());$("bellBtn").addEventListener("click",openBell);
@@ -986,6 +1024,9 @@ $("settleBody").addEventListener("keydown",async e=>{if(e.target.id==="memIn"&&e
 /* 모집하기 이벤트 */
 $("parseBtn").addEventListener("click",applyParse);
 $("stops").addEventListener("input",e=>{const t=e.target;if(t.dataset.sc!==undefined)W.stops[+t.dataset.sc][0]=t.value});
+$("stops").addEventListener("change",e=>{if(e.target.dataset.sc!==undefined)renderNewCities()});
+$("wCity").addEventListener("change",renderNewCities);
+$("wform").addEventListener("input",e=>{const t=e.target;if(t.dataset.nc!==undefined)W.newC[t.dataset.nc]=t.value});
 $("stops").addEventListener("change",e=>{const t=e.target;if(t.dataset.sd!==undefined){W.stops[+t.dataset.sd][1]=t.value;if(+t.dataset.sd===0&&!$("wFrom").value)$("wFrom").value=t.value;updCost()}});
 $("stops").addEventListener("click",e=>{const r=e.target.closest("[data-rs]");if(r){W.stops.splice(+r.dataset.rs,1);if(!W.stops.length)W.stops.push(["",""]);renderWrite()}});
 $("addStop").addEventListener("click",()=>{W.stops.push(["",""]);renderWrite();const l=document.querySelectorAll("[data-sc]");l[l.length-1].focus()});
@@ -1004,11 +1045,11 @@ document.addEventListener("visibilitychange",async()=>{if(document.visibilitySta
 
 /* ---------- 시작 ---------- */
 (async()=>{
-  $("cityList").innerHTML=CITIES.map(([c])=>`<option value="${c}">`).join("");
+  fillCityLists();
   setWriteDefaults();renderWrite();show("find");
   await Core.init({openSheet,closeSheet,toast,accountExtra:cardExtra,readAccountExtra:readCard,onChange:async()=>{await loadMine();rerender();if(state.view==="settle"){await loadGroups();renderSettle()}}});
   if(!Core.configured)return renderFind();
-  await Promise.all([loadTrips(),loadMine()]);renderFind();
+  await Promise.all([loadTrips(),loadMine(),loadCities()]);renderFind();
   const sp=new URLSearchParams(location.search),tid=sp.get("trip"),code=sp.get("join");
   if(tid){if(!byId(tid)){const {data}=await sb.from("gachiga_trips").select(`*, ${OSEL}`).eq("id",tid).maybeSingle();if(data)D.trips.push(toTrip(data))}byId(tid)?openTrip(tid):toast("동행글을 찾을 수 없습니다")}
   if(code)joinGroup(code);
