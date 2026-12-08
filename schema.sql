@@ -1,7 +1,7 @@
 -- =====================================================================
 -- 바통 · 같이가  데이터베이스 스키마 (Supabase)
--- Supabase 대시보드 > SQL Editor 에 전체를 붙여 넣고 Run 하세요.
--- 여러 번 실행해도 안전하게 만들어 두었어요(이미 있는 건 건너뜀).
+-- Supabase SQL Editor에 전체를 붙여넣고 실행
+-- 여러 번 실행해도 됨 (이미 있는 건 건너뜀)
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
@@ -108,7 +108,7 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
--- 1. 바통: 양도글, 구해요, 보관자, 예약 요청, 메시지, 인계 기록
+-- 1. 바통: 양도글, 구매 희망, 보관 등록, 예약 요청, 메시지, 전달 기록
 -- ---------------------------------------------------------------------
 create table if not exists public.baton_keepers (
   id         uuid primary key default gen_random_uuid(),
@@ -149,7 +149,7 @@ create table if not exists public.baton_posts (
 create index if not exists baton_posts_school on public.baton_posts (school, status, leave_date);
 create index if not exists baton_posts_seller on public.baton_posts (seller_id);
 
--- 물건 목록·인계 방법 검사
+-- 물건 목록, 전달 방법 검사
 create or replace function public.baton_posts_guard() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare it jsonb; k uuid;
@@ -180,7 +180,7 @@ begin
   if tg_op = 'UPDATE' then
     new.seller_id := old.seller_id; new.created_at := old.created_at;
     if coalesce(current_setting('baton.sys', true),'') <> '1' then
-      new.handover_ready := old.handover_ready;   -- 인계 기록 트리거만 바꿀 수 있어요
+      new.handover_ready := old.handover_ready;   -- 전달 기록 트리거만 바꿀 수 있음
     end if;
   else
     new.handover_ready := false;
@@ -246,7 +246,7 @@ drop trigger if exists baton_messages_after on public.baton_messages;
 create trigger baton_messages_after after insert on public.baton_messages
   for each row execute function public.baton_messages_after();
 
--- 인계 기록(보관함 위치·번호·비밀번호·사진): 판매자, 그리고 송금 확인을 받은 구매자만
+-- 전달 기록(보관함 위치·번호·비밀번호·사진): 판매자와 송금 확인된 구매자만
 create table if not exists public.baton_handover (
   post_id    uuid primary key references public.baton_posts(id) on delete cascade,
   seller_id  uuid not null default auth.uid() references public.profiles(id) on delete cascade,
@@ -323,7 +323,7 @@ begin
   return rid;
 end $$;
 
--- 예약 상태 바꾸기: 0 요청 → 1 송금했어요(구매자) → 2 송금 확인(판매자) → 3 인계 완료,  -1 취소/거절
+-- 예약 상태 바꾸기: 0 요청 → 1 송금 완료(구매자) → 2 송금 확인(판매자) → 3 전달 완료, -1 취소/거절
 create or replace function public.baton_request_status(p_req uuid, p_to int) returns int
 language plpgsql security definer set search_path = public as $$
 declare r public.baton_requests; me uuid := auth.uid(); p public.baton_posts; ix int; v_items jsonb; ok boolean := false;
@@ -498,7 +498,7 @@ create table if not exists public.settle_expenses (
   created_at timestamptz not null default now()
 );
 
--- 돈 낸 사람은 지출을 먼저 지워야 뺄 수 있어요 (정산 전체 삭제는 가능)
+-- 결제한 지출이 있는 참여자는 지출을 먼저 지워야 뺄 수 있음 (정산 전체 삭제는 가능)
 alter table public.settle_expenses drop constraint if exists settle_expenses_payer_fkey;
 alter table public.settle_expenses add constraint settle_expenses_payer_fkey foreign key (payer) references public.settle_members(id);
 
@@ -608,7 +608,7 @@ create policy parties_read on public.baton_messages for select to authenticated
 create policy parties_write on public.baton_messages for insert to authenticated
   with check (sender_id = auth.uid() and exists (select 1 from public.baton_requests r where r.id = request_id and auth.uid() in (r.buyer_id, r.seller_id) and r.status >= 0));
 
--- 인계 기록: 판매자 + 송금 확인된 구매자만 읽기, 판매자만 쓰기
+-- 전달 기록: 판매자와 송금 확인된 구매자만 읽기, 판매자만 쓰기
 create policy handover_read on public.baton_handover for select to authenticated using (public.baton_can_see_handover(post_id));
 create policy handover_insert on public.baton_handover for insert to authenticated
   with check (seller_id = auth.uid() and exists (select 1 from public.baton_posts p where p.id = post_id and p.seller_id = auth.uid()));
@@ -684,8 +684,8 @@ create policy "handover_delete_own" on storage.objects for delete to authenticat
 
 -- ---------------------------------------------------------------------
 -- 5. 권한 부여
---    2026년 5월 30일 이후 만든 Supabase 프로젝트는 테이블을 앱에 자동으로 열지 않아요.
---    아래 문장이 앱(anon/authenticated)에 필요한 만큼만 직접 열어 줘요. 실제 접근은 위 권한 규칙이 막아요.
+--    2026-05-30 이후 만든 프로젝트는 테이블이 API에 자동으로 열리지 않음
+--    anon/authenticated에 필요한 만큼만 grant, 실제 접근 제어는 위 RLS 정책이 담당
 -- ---------------------------------------------------------------------
 grant usage on schema public to anon, authenticated;
 grant select on all tables in schema public to anon;
@@ -705,7 +705,7 @@ grant execute on function public.baton_request_create(uuid,int[],boolean,date,te
 grant execute on function public.baton_request_status(uuid,int) to authenticated;
 grant execute on function public.baton_request_read(uuid) to authenticated;
 grant execute on function public.settle_join(text) to authenticated;
--- 권한 규칙 안에서 쓰는 보조 함수 (2026년 5월 이후 새 프로젝트는 직접 허용해야 해요)
+-- RLS 정책 안에서 쓰는 보조 함수 (새 프로젝트는 직접 grant 필요)
 grant execute on function public.baton_can_see_handover(uuid) to authenticated;
 grant execute on function public.gachiga_is_owner(uuid) to anon, authenticated;
 grant execute on function public.gachiga_is_participant(uuid,uuid) to anon, authenticated;

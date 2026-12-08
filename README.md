@@ -41,6 +41,8 @@ core.js        로그인, 프로필, 사진 업로드, 신고 등 공통 기능
 config.js      Supabase 주소와 공개 키
 supabase.js    Supabase 라이브러리 (v2.119)
 schema.sql     DB 테이블, 권한, 서버 함수
+manifest.webmanifest, icon-*.png   홈 화면 추가용 앱 정보와 아이콘
+og.png         카톡 등에 링크 보낼 때 뜨는 미리보기 이미지
 ```
 
 데이터는 Supabase(무료 플랜)에 저장합니다.
